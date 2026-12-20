@@ -1,0 +1,126 @@
+# VoidBR • pkgmake — falas para o Edge-TTS (pronúncia ajustada)
+# Formato: código|personagem|texto. Gerado a partir de roteiros/roteiro-pkgmake.md.
+# Ao mudar uma fala, mude aqui e no roteiro. Depois rode: bash projetos/pkgmake/gerar_vozes.sh
+
+# Cena 0
+D0001|cyber|Fala, pessoal! Hoje no Void bê erre o assunto é o pê cá gê meique, a ferramenta do Void bê erre para criar pacotes ponto xis bê pê esse de um jeito simples, parecido com o meique pê cá gê do Árch.
+D0002|core|Pacote de verdade, Sáiber? Daqueles que instalam e removem pelo xis bê pê esse?
+D0003|cyber|Isso mesmo, Core. Você pega um programa do guit rãb, de um tár ból, ou até de outra distro, e transforma num pacote como qualquer outro do sistema.
+D0004|core|E o que a gente vai ver?
+D0005|cyber|Instalação, configuração, três exemplos feitos à mão e receitas importadas do Árch, do Void, do Vênom, do Álpine, do Fedora e do Débian. E no fim tem um bônus com Dóquer. Bora!
+D0006|core|Bora! Partiu pê cá gê meique!
+
+# Cena 1
+D0101|core|Sáiber, antes de começar: como o pê cá gê meique sabe o que fazer com um programa?
+D0102|cyber|Por uma receita, Core. É um arquivo chamado pê cá gê fáil. Nele vão o nome do pacote, a versão, de onde baixar o código e como compilar e instalar.
+D0103|cyber|O pê cá gê meique lê essa receita, baixa, compila, empacota, assina se você configurar, e coloca o pacote no seu repositório local. Daí é só instalar.
+D0104|core|Entendi: receita, pê cá gê meique, pacote. Simples assim!
+
+# Cena 2
+N0201|cyber|Quem já usa Void deve estar pensando: mas o Void já tem o xis bê pê esse sórce! Tem sim, e ele é a ferramenta oficial que monta os pacotes do repositório do Void. Só que, para quem quer empacotar um programa para si, ele é bem mais pesado. Olha o caminho com o xis bê pê esse sórce:
+C0201|core|Nossa! Tudo isso só para começar?
+N0202|cyber|E com o pê cá gê meique:
+C0202|core|Só três comandos? Assim até eu empacoto!
+N0203|cyber|Repara nas diferenças principais.
+N0204|cyber|Resumindo: para mandar um pacote para o repositório oficial do Void, o caminho é o xis bê pê esse sórce. Para empacotar seus programas, testar ou montar o seu próprio repositório, o pê cá gê meique é muito mais simples: não precisa clonar nada gigante nem fazer búti strép.
+
+# Cena 3
+N0301|cyber|Antes de instalar, um passo importante para quem usa o Void Linux oficial: adicionar os repositórios do Void bê erre. É neles que estão o pê cá gê meique, o vê instól e centenas de pacotes que o Void oficial não tem. A ideia é usar os dois juntos, o oficial do Void e o do Void bê erre. Quem já usa o Void bê erre pode pular esta parte, porque já vem configurado.
+N0302|cyber|Explicando: as duas primeiras linhas são os repositórios do Void bê erre. O cârrent tem os pacotes principais e o extra tem os pacotes adicionais da comunidade. A terceira é o repositório oficial do Void, então você continua recebendo tudo do Void normalmente.
+C0301|core|Repare no nome do arquivo! É o mesmo nome do arquivo padrão do Void. E um arquivo com o mesmo nome em barra é tê cê substitui o padrão.
+N0303|cyber|Valeu, Core. Assim a lista de repositórios fica toda num lugar só. Por fim, o xis bê pê esse instól traço esse ípsilon u xis bê pê esse sincroniza os repositórios novos e atualiza primeiro o próprio xis bê pê esse, que sempre pede para ser atualizado antes do resto do sistema.
+N0304|cyber|Agora instale o vê instól, o instalador de pacotes do Void bê erre. Essa é a única vez que a gente usa o xis bê pê esse instól. Daqui para frente, no vídeo inteiro, é tudo com o vê instól.
+
+# Cena 4
+N0401|cyber|Agora sim. O jeito recomendado é com o vê instól, pelo repositório do Void bê erre, porque assim o pê cá gê meique se atualiza junto com o sistema.
+C0401|core|Repare: não tem súdo na frente! O vê instól chama o súdo sozinho, só na hora de mexer no sistema.
+N0404|cyber|Também dá para instalar sem o repositório, direto do guit rãb, com o instalador:
+N0405|cyber|Ou clonando o repositório e usando o meique fáil:
+N0406|cyber|Os três jeitos instalam a mesma coisa. Eles instalam as dependências que faltarem, como dóquer, esse agá éfe eme tê e cê meique, e não apagam o seu pê cá gê meique ponto cônfi se ele já existir: o modelo novo vai para pê cá gê meique ponto cônfi ponto níu. Eles também colocam o seu usuário no grupo dóquer e perguntam se podem ativar o serviço do dóquer.
+C0402|core|Dica: depois de entrar no grupo dóquer, saia e entre de novo na sessão. Senão o grupo novo não vale!
+N0407|cyber|Pronto. Vamos conferir:
+N0408|cyber|Essa é a ajuda do pê cá gê meique. Vamos usar as opções principais ao longo do vídeo.
+
+# Cena 5
+N0501|cyber|O pê cá gê meique tem um arquivo de configuração obrigatório: barra é tê cê barra pê cá gê meique ponto cônfi. Vamos abrir.
+N0502|cyber|São poucas opções. Vou passar por todas.
+N0503|cyber|O pê cá gê désti é onde os pacotes vão parar. O sínc deps instala sozinho as dependências de bíld, e o clin âp apaga as pastas de trabalho no final. O sáin pê cá gê e o priv quêi cuidam da assinatura. O ri índex fórce decide se o índice do repositório é atualizado aos poucos ou recriado do zero, como o xis bê pê esse sórce faz. E o verbôse mostra os comandos executados.
+C0501|core|Atenção no empacotador, o péquidjer! Se deixar o exemplo Djon Dôu, seus pacotes vão sair com esse nome.
+N0504|cyber|Exatamente. Coloque o seu nome e o seu e-mail, no formato nome e e-mail entre sinais de menor e maior.
+N0505|cyber|Com o sáin pê cá gê igual a um, o pê cá gê meique assina os pacotes. Se a chave ainda não existe, ele mesmo pergunta se pode criar. Mas dá para criar antes:
+N0506|cyber|Ele cria uma chave erre esse a de 4096 bits no caminho do priv quêi.
+C0502|core|Guarde bem essa chave! Se trocar, todas as máquinas que usam o seu repositório vão precisar aceitar a chave nova.
+N0507|cyber|O traço pê mostra a configuração que está valendo. Ótimo para conferir se está tudo certo antes do primeiro pacote.
+
+# Cena 6
+N0601|cyber|Vamos criar nosso primeiro pacote do zero. O clássico: Guinu Rélou, um programa que só imprime olá, mundo. O pê cá gê meique níu cria um esqueleto de pê cá gê fáil para a gente.
+C0601|core|Cuidado: esse esqueleto é só um modelo. Ele aponta para um repositório que não existe, então não funciona sem editar!
+N0602|cyber|Por isso vou trocar o conteúdo todo pela receita do Guinu Rélou. Pode copiar e colar este bloco inteiro no terminal.
+N0603|cyber|Explicando: pê cá gê nêime, pê cá gê vér e pê cá gê rél são o nome, a versão e a revisão do pacote. O sórce diz de onde baixar o código. O meique dipends é o que precisa para compilar, e o dipends é o que precisa para rodar. A função bíld diz como compilar. E a função pékidji instala tudo dentro do pê cá gê dírr, que vira o conteúdo do pacote.
+N0604|cyber|O traço ésse instala as dependências que faltarem antes do bíld. O pê cá gê meique baixa, extrai, compila, empacota e coloca o pacote no repositório local. No final, ele mostra como instalar.
+N0605|cyber|Olha aí: um pacote de verdade, instalado como qualquer outro. E para remover:
+
+# Cena 7
+N0701|cyber|Agora um programa que vem direto de um repositório guit. Vou usar o fást fétch, que mostra as informações do sistema no terminal, junto com o logo da sua distro.
+N0702|cyber|De novo, trocando o esqueleto pela receita de verdade.
+N0703|cyber|O guit mais, na frente do endereço, diz para o pê cá gê meique clonar o repositório. E como o fást fétch foi escrito em cê, a função bíld compila com o cê meique, e a função pékidji instala o resultado dentro do pê cá gê dírr.
+C0701|core|E esse cerquilha tég no final do endereço?
+N0704|cyber|Ele fixa a versão no guit, Core. Também dá para usar cerquilha brêntchi ou cerquilha comíti.
+N0705|cyber|Juntei as duas opções: o traço ésse instala o cê meique e o que mais faltar, e o traço í já instala o pacote logo depois do bíld. Prático! E olha o fást fétch aí, com as informações do sistema.
+
+# Cena 8
+N0801|cyber|E se o programa for seu? Um iscript, um arquivo de configuração, um tema? Também dá para empacotar direto da pasta, sem baixar nada. Vou criar um iscript olá, que lê um nome de um arquivo de configuração.
+N0802|cyber|Primeiro, os nossos arquivos: o iscript e a configuração.
+N0803|cyber|Agora o pê cá gê fáil. Repare no sórce: são só os nomes dos arquivos, sem endereço. O pê cá gê meique entende que eles estão aqui na pasta.
+N0804|cyber|O instól traço dê copia o arquivo e já cria as pastas. O sete cinco cinco deixa o iscript executável.
+C0801|core|E o béquiap? Serve para marcar o olá ponto cônfi como configuração. Se você editar esse arquivo e depois atualizar o pacote, sua edição não se perde!
+N0805|cyber|Agora edito o olá ponto cônfi, troco o nome e rodo olá de novo. Pronto: um pacote seu, com os seus arquivos!
+
+# Cena 9
+N0901|cyber|Antes de importar receitas, um resumo das opções que você vai usar bastante.
+N0902|cyber|O traço ésse e o traço í você já conhece. O traço éfe com traço í reinstala a mesma versão. O traço vê mostra tudo o que está acontecendo. O chéc deps confere se todas as dependências existem nos repositórios antes de começar. O traço cá manda o pacote para outro diretório. O traço cê limpa as pastas de trabalho. E o ri índex ônli e o dedup rêpo arrumam o seu repositório local.
+
+# Cena 10
+D1001|core|Sáiber, vou ter que escrever toda receita do zero?
+D1002|cyber|Não precisa, Core! Essa é a parte mais legal. O pê cá gê meique importa receitas prontas de outras distros e já converte para pê cá gê fáil.
+D1003|core|Mas os nomes dos pacotes mudam de uma distro para outra.
+D1004|cyber|E ele traduz os nomes das dependências para os nomes do Void. Por exemplo, o gê tê cá três do Árch vira gê tê cá mais três, e o lib xis onze ganha um xis maiúsculo e vira lib xis onze.
+D1005|core|E já dá para compilar direto?
+D1006|cyber|Aí vem a regra de ouro: todo pê cá gê fáil importado precisa ser revisado antes do bíld. O próprio pê cá gê meique avisa isso no final de cada importação.
+D1007|core|Anotado: importou, revisou, compilou!
+
+# Cena 11
+N1101|cyber|Vamos começar pelo Árch, que tem a maior coleção de receitas, contando com o á u érre.
+N1102|cyber|Repare nas linhas nôuti em cima do dipends e do meique dipends. Ali fica a lista original do Árch e, logo abaixo, a lista traduzida para o Void. Se algum nome não existir no Void, o pê cá gê meique avisa no final, para você corrigir.
+N1103|cyber|O fíglet é pequeno e compila em segundos, ótimo para testar. Ele escreve qualquer texto com letras gigantes no terminal. E se o pacote não estiver nos repositórios oficiais do Árch, o pê cá gê meique procura no á u érre sozinho. Nesse caso, a pasta se chama á u érre traço e o nome do pacote.
+
+# Cena 12
+N1201|cyber|Do próprio Void, você pega o témpleit oficial do void péquedjes.
+N1202|cyber|E do Vênom Linux:
+N1203|cyber|O Vênom não separa as dependências de bíld das de execução. O pê cá gê meique faz isso por você: ferramentas como cê meique e ninja vão para o meique dipends.
+
+# Cena 13
+N1301|cyber|O Álpine é ótimo porque as receitas dele, os á pê cá bílds, são bem parecidas com o pê cá gê fáil.
+N1302|cyber|Ele procura nos repositórios mêin, comiúniti e tésting, baixa os pétches e converte os nomes. Por exemplo, o ene cúrses dévi do Álpine fica ene cúrses devél no Void, e o pái três de algum pacote vira páiton três. No caso do fíglet, repare no sórce: o pétch do Álpine veio junto e é aplicado na função pripér.
+
+# Cena 14
+N1401|cyber|Do Fedora, o pê cá gê meique lê o arquivo ponto ispéqui e converte as seções de bíld para xél. Um bom exemplo é o nhan quéti, o gatinho do arco-íris no terminal.
+N1402|cyber|Os pétches do Fedora vieram junto e são aplicados na função pripér. O que o pê cá gê meique não conseguiu converter fica comentado com nôuti revisar. É só procurar essas linhas.
+C1401|core|Dica: com o xis locate instalado, o pê cá gê meique descobre os pacotes pedidos no formato pê cá gê config, que são comuns no Fedora.
+
+# Cena 15
+N1501|cyber|Do Débian, ele pega o pacote fonte mais novo, os pétches e as dependências de bíld.
+N1502|cyber|Um detalhe: o Débian calcula as dependências de execução na hora do bíld. Por isso o dipends costuma vir vazio. Confira e preencha se precisar. Os arquivos contról e rúls ficam na pasta debian, só para consulta.
+
+# Cena 16
+N1601|cyber|Quer compilar sem instalar um monte de dependências no seu sistema? Use o pê cá gê meique dóquer. Ele roda o pê cá gê meique dentro de um contêiner Void limpo, usando o mesmo pê cá gê meique ponto cônfi, e o pacote sai no seu repositório normal.
+N1602|cyber|Na primeira vez ele cria a imagem, então demora um pouco. Se quiser refazer a imagem depois, use pê cá gê meique dóquer traço traço bíld ímidj.
+C1601|core|Lembre que o seu usuário precisa estar no grupo dóquer e o serviço do dóquer precisa estar rodando. A instalação do pê cá gê meique já cuida disso.
+
+# Cena 17
+D1701|core|Sáiber, faz um resumo para eu não esquecer?
+D1702|cyber|Claro, Core. Primeiro, instala o void bê erre, pê cá gê meique. Segundo, configura o pê cá gê meique ponto cônfi, sem esquecer o pê cá gê désti e o péquidjer. Terceiro, cria do zero com pê cá gê meique níu, ou importa com frôm árch, frôm fedora e companhia. Quarto, revisa o pê cá gê fáil e roda pê cá gê meique traço ésse traço í.
+D1703|core|E se der erro?
+D1704|cyber|Aí roda com o traço vê e lê a saída com calma. E se a dúvida continuar, chama a gente no grupo do Void Línux bê erre no Télegram.
+D1705|core|Gostou? Deixa o láique e se inscreve no canal!
+D1706|cyber|Até a próxima!

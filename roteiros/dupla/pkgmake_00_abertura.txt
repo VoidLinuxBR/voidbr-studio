@@ -1,0 +1,15 @@
+# VoidBR • pkgmake • Cena 0 — Abertura
+# Use na opção 13 do Studio. Gere as vozes antes: bash projetos/pkgmake/gerar_vozes.sh
+
+# Cyber: Fala, pessoal! Hoje no VoidBR o assunto é o pkgmake, a ferramenta do VoidBR para criar pacotes ponto xbps de um jeito simples, parecido com o makepkg do Arch.
+cyber|audio|projetos/pkgmake/vozes/D0001_cyber.wav
+# Core: Pacote de verdade, Cyber? Daqueles que instalam e removem pelo xbps?
+core|audio|projetos/pkgmake/vozes/D0002_core.wav
+# Cyber: Isso mesmo, Core. Você pega um programa do GitHub, de um tarball, ou até de outra distro, e transforma num pacote como qualquer outro do sistema.
+cyber|audio|projetos/pkgmake/vozes/D0003_cyber.wav
+# Core: E o que a gente vai ver?
+core|audio|projetos/pkgmake/vozes/D0004_core.wav
+# Cyber: Instalação, configuração, três exemplos feitos à mão e receitas importadas do Arch, do Void, do Venom, do Alpine, do Fedora e do Debian. E no fim tem um bônus com Docker. Bora!
+cyber|audio|projetos/pkgmake/vozes/D0005_cyber.wav
+# Core: Bora! Partiu pkgmake!
+core|audio|projetos/pkgmake/vozes/D0006_core.wav

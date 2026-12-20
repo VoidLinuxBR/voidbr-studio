@@ -1,0 +1,23 @@
+# Cena 2 — E o xbps-src? (os comandos só aparecem, nada é executado)
+# As falas N0203 e N0204 ficam no fim: no Kdenlive, a tabela de comparação entra por cima.
+narra N0201
+depois
+core C0201
+mostrar
+git clone https://github.com/void-linux/void-packages.git
+cd void-packages
+./xbps-src binary-bootstrap        # ambiente de build só para ele
+# cria/edita srcpkgs/<pacote>/template
+./xbps-src pkg <pacote>            # o pacote sai em hostdir/binpkgs
+fim
+narra N0202
+depois
+core C0202
+mostrar
+pkgmake new <pacote>      # cria a pasta com o PKGFILE
+cd local-<pacote>
+pkgmake -s                # pacote pronto, no seu repositório local
+fim
+narra N0203
+narra N0204
+pausa 1

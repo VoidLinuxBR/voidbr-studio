@@ -1,0 +1,32 @@
+# Cena 4 — Instalando o pkgmake
+# Na VM, o pkgmake é removido antes, para a instalação aparecer de verdade.
+# Os outros dois jeitos de instalar só aparecem (não são executados).
+# Perguntas como "Ativar e subir agora? [S/n]" (docker) são respondidas com sim pelo gravador.
+# O download dos pacotes é acelerado no vídeo para no máximo 10 s.
+preparar
+sudo xbps-remove -Ry voidbr-pkgmake >/dev/null 2>&1 || true
+fim
+narra N0401
+tempo 1800
+encurtar 10
+$ vinstall -S voidbr-pkgmake
+core C0401
+narra N0404
+depois
+mostrar
+curl -fsSL https://raw.githubusercontent.com/voidlinuxbr/voidbr-pkgmake/main/install.sh | sudo bash
+fim
+narra N0405
+depois
+mostrar
+git clone --depth=1 https://github.com/voidlinuxbr/voidbr-pkgmake.git
+cd voidbr-pkgmake
+sudo make install
+fim
+narra N0406
+core C0402
+narra N0407
+depois
+$ pkgmake --help
+narra N0408
+pausa 2

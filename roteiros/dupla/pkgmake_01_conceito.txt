@@ -1,0 +1,11 @@
+# VoidBR • pkgmake • Cena 1 — O que é o pkgmake
+# Use na opção 13 do Studio. Gere as vozes antes: bash projetos/pkgmake/gerar_vozes.sh
+
+# Core: Cyber, antes de começar: como o pkgmake sabe o que fazer com um programa?
+core|audio|projetos/pkgmake/vozes/D0101_core.wav
+# Cyber: Por uma receita, Core. É um arquivo chamado PKGFILE. Nele vão o nome do pacote, a versão, de onde baixar o código e como compilar e instalar.
+cyber|audio|projetos/pkgmake/vozes/D0102_cyber.wav
+# Cyber: O pkgmake lê essa receita, baixa, compila, empacota, assina se você configurar, e coloca o pacote no seu repositório local. Daí é só instalar.
+cyber|audio|projetos/pkgmake/vozes/D0103_cyber.wav
+# Core: Entendi: receita, pkgmake, pacote. Simples assim!
+core|audio|projetos/pkgmake/vozes/D0104_core.wav

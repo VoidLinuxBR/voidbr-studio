@@ -1,0 +1,29 @@
+# Cena 5 — Configurando o /etc/pkgmake.conf
+# A preparação grava o exemplo do roteiro (sem e-mail real) e guarda a chave atual em .bak,
+# para o --gen-key criar uma nova na frente da câmera.
+preparar
+printf '%s\n' '# Onde os pacotes .xbps e o índice do repositório vão ficar' 'PKGDEST=$HOME/repodir' '' '# Seu nome e e-mail (aparece nos pacotes)' 'PACKAGER="Seu Nome <seu@email.com>"' '' '# Instalar automaticamente as dependências de build? (0 = não, 1 = sim)' 'SYNCDEPS=0' '' '# Apagar src/ e pkg/ depois do build? (0 = não, 1 = sim)' 'CLEANUP=0' '' '# Assinar os pacotes? (0 = não, 1 = sim)' 'SIGNPKG=1' '' '# Chave privada usada para assinar' 'PRIVKEY=$HOME/.ssh/privkey.pem' '' '# Índice do repositório: 0 = atualiza aos poucos, 1 = recria do zero' 'REINDEX_FORCE=0' '' '# Mostrar os comandos executados? (0 = não, 1 = sim)' 'VERBOSE=0' | sudo tee /etc/pkgmake.conf >/dev/null
+mkdir -p ~/.ssh; [ -f ~/.ssh/privkey.pem ] && mv ~/.ssh/privkey.pem ~/.ssh/privkey.pem.bak; true
+fim
+narra N0501
+> sudo nano /etc/pkgmake.conf
+narra N0502
+pausa 2
+narra N0503
+pausa 8
+teclas PageDown
+pausa 6
+core C0501
+narra N0504
+pausa 2
+teclas Ctrl+X
+aguardar
+narra N0505
+# o ssh-keygen pede senha para a chave duas vezes: sem senha (Enter), para assinar sem digitar nada
+responder "passphrase[^:]*:\s*$" Enter
+$ pkgmake --gen-key
+narra N0506
+core C0502
+narra N0507
+$ pkgmake -p
+pausa 2

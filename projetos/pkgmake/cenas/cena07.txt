@@ -1,0 +1,42 @@
+# Cena 7 — Pacote direto do GitHub: fastfetch
+preparar
+cd ~; rm -rf ~/local-fastfetch; sudo xbps-remove -y fastfetch >/dev/null 2>&1 || true
+fim
+narra N0701
+$ pkgmake new fastfetch
+$ cd local-fastfetch
+narra N0702
+colar
+cat > PKGFILE <<'EOF'
+pkgname=fastfetch
+pkgver=2.73.0
+pkgrel=1
+pkgdesc="Mostra informações do sistema no terminal"
+license=('MIT')
+url="https://github.com/fastfetch-cli/fastfetch"
+source=("git+${url}.git#tag=${pkgver}")
+md5sums=('SKIP')
+makedepends=('git' 'cmake' 'make' 'gcc' 'pkg-config')
+depends=()
+
+build() {
+  cd "$srcdir/fastfetch"
+  cmake -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
+  cmake --build build
+}
+
+package() {
+  cd "$srcdir/fastfetch"
+  DESTDIR="$pkgdir" cmake --install build
+}
+EOF
+fim
+narra N0703
+core C0701
+narra N0704
+tempo 3600
+$ pkgmake -s -i
+narra N0705
+# sem o logo: em 80 colunas, logo e informações não cabem lado a lado
+$ fastfetch --logo none
+pausa 2

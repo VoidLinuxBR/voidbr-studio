@@ -1,0 +1,14 @@
+# Cena 15 — Importando do Debian
+preparar
+cd ~; rm -rf ~/debian-nano
+fim
+narra N1501
+$ pkgmake new --from-debian nano
+$ cd debian-nano
+> nano PKGFILE
+narra N1502
+pausa 8
+teclas Ctrl+X
+aguardar
+$ ls debian
+pausa 1

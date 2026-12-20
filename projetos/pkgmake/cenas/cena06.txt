@@ -1,0 +1,43 @@
+# Cena 6 — Primeiro pacote: GNU Hello
+preparar
+cd ~; rm -rf ~/local-hello; sudo xbps-remove -y hello >/dev/null 2>&1 || true
+fim
+narra N0601
+$ pkgmake new hello
+$ cd local-hello
+core C0601
+narra N0602
+colar
+cat > PKGFILE <<'EOF'
+pkgname=hello
+pkgver=2.12.3
+pkgrel=1
+pkgdesc="Programa GNU que imprime Olá, mundo"
+license=('GPL-3.0-or-later')
+url="https://www.gnu.org/software/hello/"
+source=("https://ftp.gnu.org/gnu/hello/hello-${pkgver}.tar.gz")
+md5sums=('SKIP')
+makedepends=('gcc' 'make')
+depends=()
+
+build() {
+  cd "$srcdir/hello-$pkgver"
+  ./configure --prefix=/usr
+  make
+}
+
+package() {
+  cd "$srcdir/hello-$pkgver"
+  make DESTDIR="$pkgdir" install
+}
+EOF
+fim
+narra N0603
+narra N0604
+tempo 1800
+$ pkgmake -s
+$ vinstall -R ~/repodir hello
+$ hello
+narra N0605
+$ vinstall -X hello
+pausa 1

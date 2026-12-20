@@ -1,0 +1,20 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Mídia gerada pelo Studio
+exportados/
+capturas/
+audio/cyber/
+audio/core/
+projetos/*/vozes/
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.cast
+
+# Pacotes e lixeira
+*.tar.gz
+*.zip

@@ -1,0 +1,14 @@
+# Cena 12 — Importando do Void e do Venom
+preparar
+cd ~; rm -rf ~/void-figlet ~/venom-figlet
+fim
+narra N1201
+$ pkgmake new --from-void figlet
+$ cd void-figlet
+narra N1202
+$ cd ~
+$ pkgmake new --from-venom figlet
+$ cd venom-figlet
+narra N1203
+$ grep -n depends PKGFILE
+pausa 2

@@ -1,0 +1,19 @@
+# Cena 11 — Importando do Arch e do AUR
+preparar
+cd ~; rm -rf ~/arch-figlet ~/aur-figlet; sudo xbps-remove -y figlet >/dev/null 2>&1 || true
+fim
+narra N1101
+$ pkgmake new --from-arch figlet
+$ cd arch-figlet
+> nano PKGFILE
+narra N1102
+pausa 6
+teclas PageDown
+pausa 6
+teclas Ctrl+X
+aguardar
+tempo 1800
+$ pkgmake -s -i
+$ figlet VoidBR
+narra N1103
+pausa 2

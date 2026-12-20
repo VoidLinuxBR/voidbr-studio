@@ -1,0 +1,49 @@
+# Cena 8 — Empacotando arquivos seus
+preparar
+cd ~; rm -rf ~/local-ola; sudo xbps-remove -y ola >/dev/null 2>&1 || true
+fim
+narra N0801
+$ pkgmake new ola
+$ cd local-ola
+narra N0802
+colar
+cat > ola.sh <<'EOF'
+#!/bin/bash
+source /etc/ola.conf
+echo "Olá, $NOME! Bem-vindo ao VoidBR."
+EOF
+
+cat > ola.conf <<'EOF'
+NOME="pessoal"
+EOF
+fim
+narra N0803
+colar
+cat > PKGFILE <<'EOF'
+pkgname=ola
+pkgver=1.0
+pkgrel=1
+pkgdesc="Meu primeiro pacote com arquivos locais"
+license=('MIT')
+source=('ola.sh' 'ola.conf')
+md5sums=('SKIP' 'SKIP')
+depends=('bash')
+backup=('/etc/ola.conf')
+
+package() {
+  install -Dm755 "$srcdir/ola.sh"   "$pkgdir/usr/bin/ola"
+  install -Dm644 "$srcdir/ola.conf" "$pkgdir/etc/ola.conf"
+}
+EOF
+fim
+narra N0804
+core C0801
+$ pkgmake -i
+$ ola
+narra N0805
+> sudo nano /etc/ola.conf
+pausa 1
+teclas End Left Backspace*7 "Cyber" Ctrl+O Enter Ctrl+X
+aguardar
+$ ola
+pausa 1

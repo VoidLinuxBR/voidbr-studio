@@ -1,0 +1,21 @@
+# Cena 14 — Importando do Fedora
+preparar
+cd ~; rm -rf ~/fedora-nyancat; sudo xbps-remove -y nyancat >/dev/null 2>&1 || true
+fim
+narra N1401
+$ pkgmake new --from-fedora nyancat
+$ cd fedora-nyancat
+> nano PKGFILE
+narra N1402
+pausa 5
+teclas PageDown
+pausa 5
+teclas Ctrl+X
+aguardar
+core C1401
+tempo 1800
+$ pkgmake -s -i
+> nyancat
+pausa 6
+teclas Ctrl+C
+aguardar

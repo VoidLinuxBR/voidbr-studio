@@ -1,0 +1,14 @@
+# Cena 13 — Importando do Alpine
+preparar
+cd ~; rm -rf ~/alpine-figlet
+fim
+narra N1301
+$ pkgmake new --from-alpine figlet
+$ cd alpine-figlet
+> nano PKGFILE
+narra N1302
+pausa 8
+teclas PageDown
+pausa 6
+teclas Ctrl+X
+aguardar

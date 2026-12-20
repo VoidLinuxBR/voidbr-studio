@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import sys,os,shutil,subprocess as sp,tempfile,re,datetime
+root=Path(__file__).resolve().parent   # pasta do projeto, com qualquer nome
+os.chdir(root)
+py=root/'.venv/bin/python'
+exp=root/'exportados'
+core=Path('audio/referencias/Core_Robot_03.wav')
+def run(*args):
+    sp.run(args,check=True)
+def play(path):
+    run('ffplay','-loglevel','error','-autoexit',path)
+def choose(items):
+    if not items:raise ValueError('Nenhum arquivo disponível.')
+    for n,f in enumerate(items,1):print(f'{n:02}  {f}')
+    i=int(input('Número > '))
+    if not 1<=i<=len(items):raise ValueError('Número inválido')
+    return items[i-1]
+def path(prompt):
+    f=Path(input(prompt).strip().strip('"').strip("'")).expanduser().resolve()
+    if not f.is_file():raise ValueError('Arquivo inválido')
+    return f
+def voice(role):
+    if role=='core':
+        print('Sudo Core — perfil oficial Robot 03')
+        if input('Enter para ouvir a referência ou N para gerar nova fala > ').lower()!='n':return core
+    text=input('Texto a enviar ao Edge-TTS > ').strip()
+    if not text:raise ValueError('Texto vazio')
+    return Path(sp.check_output(['bash','scripts/voz.sh',role,text],text=True).strip().splitlines()[-1])
+def audio(role):
+    mode=input('Enter referência | A arquivo | N nova fala | L listar WAV > ').lower()
+    if mode=='a':return path('Áudio > ')
+    if mode=='n':return voice(role)
+    if mode=='l':return choose(sorted((Path('audio')/role).rglob('*.wav'),reverse=True))
+    if mode:raise ValueError('Opção inválida')
+    return core if role=='core' else Path('audio/referencias/Cyber_Hybrid_V2.wav')
+def diagnose():
+    print('VoidBR Studio 1.6  •  Diagnóstico')
+    for t in ['ffmpeg','ffprobe','ffplay','g++','bash','flatpak']:
+        print(t,shutil.which(t) or 'ausente')
+    for f in [core,'audio/referencias/Cyber_Hybrid_V2.wav','scripts/voz.sh','cenarios/servidores/Servidores_Fundo.png','scripts/cyber_v6/reunioes.png','avatar/personagens/Sudo_Core.png','cenarios/servidores/Servidores_Cyber.png','.venv/bin/edge-tts']:
+        print('OK' if Path(f).is_file() else 'FALTA',f)
+    for f in ['scripts/core_v3/animar.py','scripts/cyber_v6/animar.py']:
+        print('Organizado' if Path(f).is_file() and '# VoidBR exportações organizadas 1' in Path(f).read_text() else 'Verificar',f)
+    print('Dispositivo Intel acessível',os.access('/dev/dri/renderD128',os.R_OK|os.W_OK))
+    run(py,'-c','import numpy,sys; print(sys.version, "NumPy",numpy.__version__)')
+    if shutil.which('uv'):run('uv','pip','check','--python',py)
+def episode():
+    print('Escolha três vídeos com áudio. Use a gravação com Core já sobreposto para o trecho central.')
+    clips=[path(label+' > ') for label in ['Abertura','Demonstração','Encerramento']]
+    folder=exp/'episodios'
+    folder.mkdir(exist_ok=True,parents=True)
+    dst=folder/datetime.datetime.now().strftime('VoidBR_%Y-%m-%d_%H-%M-%S.mp4')
+    args=['ffmpeg','-v','error','-n']
+    filters=[]
+    for i,f in enumerate(clips):
+        args+=['-i',f]
+        d=float(sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=duration','-of','csv=p=0',f],text=True))
+        d=round(d*24)/24
+        filters.extend([f'[{i}:v]setpts=PTS-STARTPTS,fps=24,tpad=stop_mode=clone:stop_duration=1,trim=end_frame={round(d*24)},scale=1920:1080:force_original_aspect_ratio=decrease,pad=1920:1080:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p[v{i}]',f'[{i}:a]aresample=48000,aformat=channel_layouts=stereo,apad,atrim=duration={d},asetpts=PTS-STARTPTS[a{i}]'])
+    filters.append('[v0][a0][v1][a1][v2][a2]concat=n=3:v=1:a=1[v][a]')
+    with tempfile.TemporaryDirectory(dir=folder) as temp:
+        tmp=Path(temp)/'video.mp4'
+        run(*args,'-filter_complex',';'.join(filters),'-map','[v]','-map','[a]','-c:v','libx264','-preset','veryfast','-crf','17','-c:a','aac','-movflags','+faststart',tmp)
+        os.link(tmp,dst)
+    print(dst)
+def clean():
+    files=[f for d in Path('capturas').glob('kdenlive_*') if d.resolve()==root/d and (d/'terminal.cast').is_file() and (d/'terminal.mp4').is_file() for f in d.iterdir() if re.fullmatch('f[0-9]+_[01][.]txt',f.name) and f.is_file() and not f.is_symlink()]
+    print(len(files),'textos intermediários de captura')
+    if files and input('Arquivar fora do projeto? [s/N] ').lower()=='s':
+        b=Path(tempfile.mkdtemp(dir=root.parent/(root.name+'-ferramentas'),prefix='capturas-'))
+        for f in files:
+            (b/f.parent).mkdir(parents=True,exist_ok=True)
+            shutil.move(str(f),str(b/f))
+        print(b)
+def action(n):
+    if n in (1,2):
+        f=voice('cyber' if n==1 else 'core')
+        print(f)
+        play(f)
+    elif n in (3,4):run(py,'scripts/cyber_v6/animar.py','servidores' if n==3 else 'reunioes','--audio',audio('cyber'))
+    elif n==5:run(py,'scripts/core_v3/animar.py','--audio',audio('core'))
+    elif n==7:episode()
+    elif n==8:play(choose(sorted([f for f in Path('exportados').rglob('*') if f.is_file() and f.suffix.lower() in ('.mov','.mp4','.mkv')],key=lambda f:-f.stat().st_mtime)))
+    elif n==9:clean()
+    elif n==10:diagnose()
+    elif n in (13,14):run(py,'scripts/studio15/duo.py',str(n))
+    else:print('Opção inválida')
+if '--diagnostico' in sys.argv:diagnose();sys.exit()
+while True:
+    print("""
+  VoidBR Studio 1.6
+  01  Voz Cyber            02  Voz Core (Robot 03)
+  03  Cyber servidores     04  Cyber reuniões
+  05  Core transparente    07  Montar episódio
+  08  Ver exportações      09  Limpar temporários
+  10  Diagnóstico          13  Diálogo Cyber e Core
+  14  Lupa no terminal
+  00  Sair""")
+    try:
+        opcao=input('Escolha > ').strip()
+        if not opcao.isdecimal():
+            print('Digite o número do menu.')
+            continue
+        n=int(opcao)
+        if n==0:break
+        action(n)
+    except (KeyboardInterrupt,EOFError):break
+    except (ValueError,OSError,sp.CalledProcessError,IndexError) as e:print('Operação interrompida',e)

@@ -1,0 +1,18 @@
+# Cena 3 — Repositórios do VoidBR
+# Única cena com xbps-install: é o passo de quem vem do Void oficial para instalar o vinstall.
+# O xbps pode perguntar [Y/n] se houver atualização: o gravador responde com Enter.
+narra N0301
+colar
+{
+  echo 'repository=https://void.voidbr.org/voidlinux/current'
+  echo 'repository=https://void.voidbr.org/voidlinux/extra'
+  echo 'repository=https://repo-fastly.voidlinux.org/current'
+} | sudo tee /etc/xbps.d/00-repository-main.conf
+fim
+narra N0302
+core C0301
+narra N0303
+$ sudo xbps-install -Syu xbps
+narra N0304
+$ sudo xbps-install -S voidbr-vinstall
+pausa 1

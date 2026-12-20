@@ -1,0 +1,15 @@
+# VoidBR • pkgmake • Cena 17 — Encerramento
+# Use na opção 13 do Studio. Gere as vozes antes: bash projetos/pkgmake/gerar_vozes.sh
+
+# Core: Cyber, faz um resumo para eu não esquecer?
+core|audio|projetos/pkgmake/vozes/D1701_core.wav
+# Cyber: Claro, Core. Primeiro, instala o voidbr-pkgmake. Segundo, configura o pkgmake ponto conf, sem esquecer o PKGDEST e o PACKAGER. Terceiro, cria do zero com pkgmake new, ou importa com from arch, from fedora e companhia. Quarto, revisa o PKGFILE e roda pkgmake traço s traço i.
+cyber|audio|projetos/pkgmake/vozes/D1702_cyber.wav
+# Core: E se der erro?
+core|audio|projetos/pkgmake/vozes/D1703_core.wav
+# Cyber: Aí roda com o traço v e lê a saída com calma. E se a dúvida continuar, chama a gente no grupo do VoidLinuxBR no Telegram.
+cyber|audio|projetos/pkgmake/vozes/D1704_cyber.wav
+# Core: Gostou? Deixa o like e se inscreve no canal!
+core|audio|projetos/pkgmake/vozes/D1705_core.wav
+# Cyber: Até a próxima!
+cyber|audio|projetos/pkgmake/vozes/D1706_cyber.wav
