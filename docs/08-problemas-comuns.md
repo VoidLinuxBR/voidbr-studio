@@ -40,7 +40,7 @@ O `/etc/pkgmake.conf` voltou ao modelo do pacote, porque a cena 4 reinstala o pk
 O renderizador limita a saída de cada comando a 8 s, acelerando o resto. Para um limite diferente numa cena, use `encurtar N` antes dos comandos.
 
 **Silêncio longo numa cena**
-Um `mostrar` ou um comando rápido entre duas falas deixa a tela parada. Coloque uma fala do Core logo depois de um `depois`.
+Um `mostrar` ou um comando rápido entre duas falas deixa a tela parada. Coloque uma fala do Cyber logo depois de um `depois`.
 
 **Logo ou tabela quebrando a linha**
 O terminal tem 80 colunas. Use opções compactas, como `fastfetch --logo none`.
@@ -77,7 +77,7 @@ Instale `dejavu-fonts-ttf` e `fontconfig`.
 **`Falta pyte` ou `No module named PIL`**
 Instale na `.venv`: `uv pip install --python .venv/bin/python pyte pillow`.
 
-**Erro do `g++` ao animar o Cyber ou o Core**
+**Erro do `g++` ao animar o Core ou o Cyber**
 Falta o compilador C++: `vinstall -S base-devel`.
 
 **Erro do `libvpx-vp9` ao desenhar os avatares das cenas**

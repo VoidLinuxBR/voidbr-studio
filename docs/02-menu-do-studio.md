@@ -9,11 +9,11 @@ O menu reúne as ferramentas avulsas do Studio: vozes, animações isoladas, di�
 
 ```
   VoidBR Studio 1.6
-  01  Voz Cyber            02  Voz Core (Robot 03)
-  03  Cyber servidores     04  Cyber reuniões
-  05  Core transparente    07  Montar episódio
+  01  Voz Core             02  Voz Cyber (Robot 03)
+  03  Core servidores      04  Core reuniões
+  05  Cyber transparente   07  Montar episódio
   08  Ver exportações      09  Limpar temporários
-  10  Diagnóstico          13  Diálogo Cyber e Core
+  10  Diagnóstico          13  Diálogo Core e Cyber
   14  Lupa no terminal
   00  Sair
 ```
@@ -22,28 +22,28 @@ Os números que faltam (06, 11 e 12) pertenciam a ferramentas antigas, removidas
 
 ## Opções
 
-### 01 Voz Cyber · 02 Voz Core
+### 01 Voz Core · 02 Voz Cyber
 
-Pede um texto, envia ao Edge-TTS com o perfil do personagem e toca o resultado. O WAV fica numa pasta nova com a data e a hora, dentro de `audio/cyber/` ou `audio/core/`, ao lado do MP3 original e do texto. No Core, Enter toca a voz de referência e **N** gera uma fala nova.
+Pede um texto, envia ao Edge-TTS com o perfil do personagem e toca o resultado. O WAV fica numa pasta nova com a data e a hora, dentro de `audio/core/` ou `audio/cyber/`, ao lado do MP3 original e do texto. No Cyber, Enter toca a voz de referência e **N** gera uma fala nova.
 
 Serve para testar a pronúncia de uma frase antes de colocá-la no `narracao.txt`.
 
-### 03 Cyber servidores · 04 Cyber reuniões
+### 03 Core servidores · 04 Core reuniões
 
-Anima o Cyber falando, em tela cheia, na sala de servidores ou na de reuniões. A fala pode ser:
+Anima o Core falando, em tela cheia, na sala de servidores ou na de reuniões. A fala pode ser:
 
 | Tecla | Fala usada |
 |---|---|
 | Enter | voz de referência |
 | A | um arquivo WAV qualquer |
 | N | texto novo (Edge-TTS) |
-| L | lista as falas de `audio/cyber/` |
+| L | lista as falas de `audio/core/` |
 
-Sai um MP4 em `exportados/cyber/`.
+Sai um MP4 em `exportados/core/`.
 
-### 05 Core transparente
+### 05 Cyber transparente
 
-Anima o Core com fundo transparente (MOV qtrle, 768×768). Sai em `exportados/core/` e serve para colocar o Core por cima de outro vídeo no Kdenlive. As cenas de terminal já fazem isso sozinhas.
+Anima o Cyber com fundo transparente (MOV qtrle, 768×768). Sai em `exportados/cyber/` e serve para colocar o Cyber por cima de outro vídeo no Kdenlive. As cenas de terminal já fazem isso sozinhas.
 
 ### 07 Montar episódio
 
@@ -61,7 +61,7 @@ Arquiva textos intermediários de capturas antigas do Kdenlive (`capturas/kdenli
 
 Confere programas, arquivos essenciais, a `.venv` e os pacotes Python. Use depois de instalar ou migrar (documento 01).
 
-### 13 Diálogo Cyber e Core
+### 13 Diálogo Core e Cyber
 
 Gera uma cena de estúdio com os dois personagens conversando, a partir de um arquivo de `roteiros/dupla/`. Veja o documento 05.
 

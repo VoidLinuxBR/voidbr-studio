@@ -98,18 +98,18 @@ O primeiro argumento é uma expressão regular testada contra o fim da saída. O
 
 | Instrução | O que faz |
 |---|---|
-| `narra N0601` | a fala N0601 do Cyber começa aqui |
-| `narra N0603 cyber` | o mesmo, com o Cyber aparecendo no canto inferior esquerdo |
-| `core C0601` | o Core entra no canto inferior direito com a fala C0601 |
-| `core C0601 esquerda` | o Core no canto esquerdo |
+| `narra N0601` | a fala N0601 do Core começa aqui |
+| `narra N0603 core` | o mesmo, com o Core aparecendo no canto inferior esquerdo |
+| `cyber C0601` | o Cyber entra no canto inferior direito com a fala C0601 |
+| `cyber C0601 esquerda` | o Cyber no canto esquerdo |
 | `depois` | o que vem a seguir só aparece **depois que a fala atual terminar** |
 
 Como as falas se encaixam no vídeo:
 
-- O Cyber **sempre aparece na primeira fala** de cada cena. Nas outras, só com `cyber`.
+- O Core **sempre aparece na primeira fala** de cada cena. Nas outras, só com `core`.
 - Uma fala nunca atropela a anterior: se o terminal chegar a uma fala antes de a anterior acabar, o vídeo segura a tela até ela terminar (com folga de 0,4 s).
-- O Core entra 11 quadros antes de começar a falar e sai 14 quadros depois.
-- Para preencher silêncios (por exemplo, enquanto um bloco `mostrar` aparece), ponha uma fala do Core logo depois de um `depois`.
+- O Cyber entra 11 quadros antes de começar a falar e sai 14 quadros depois.
+- Para preencher silêncios (por exemplo, enquanto um bloco `mostrar` aparece), ponha uma fala do Cyber logo depois de um `depois`.
 
 ### Exemplo (cena 5, resumida)
 
@@ -123,7 +123,7 @@ narra N0501
 narra N0502
 pausa 2
 teclas PageDown
-core C0501
+cyber C0501
 teclas Ctrl+X
 aguardar
 narra N0505
@@ -150,7 +150,7 @@ O `gravar_cena.py` renderiza o vídeo assim que termina de gravar. Para refazer 
 | `--final` | 2 | segundos parados no fim |
 | `--fonte` | automática | tamanho da letra em pixels |
 | `--quadro 12` | | salva só a imagem do segundo 12 (`.png`), para conferir o visual rapidamente |
-| `--sem-cyber` | | não mostra o Cyber no canto, só a voz |
+| `--sem-core` | | não mostra o Core no canto, só a voz |
 | `--vozes` | `projetos/<vídeo>/vozes` | pasta dos WAVs |
 
 > Se mudar uma **fala** (o texto), refaça só o vídeo. Se mudar um **comando** da cena, precisa gravar de novo na VM.
@@ -160,8 +160,8 @@ O `gravar_cena.py` renderiza o vídeo assim que termina de gravar. Para refazer 
 - A gravação passa por um emulador de terminal de verdade (pyte), com cores, barras de progresso e programas de tela cheia como o `nano`.
 - O visual é o do Studio: fundo `#0d151e`, barra superior "VoidBR / Terminal", fonte DejaVu Sans Mono e cursor verde.
 - Símbolos que a fonte não tem são buscados em outra fonte do sistema pelo `fc-match`.
-- Os avatares de cada fala viram vídeos transparentes (VP9) guardados em `capturas/<vídeo>/cyber/` e `capturas/<vídeo>/core/`. Eles só são desenhados de novo quando o WAV da fala muda.
-- O Cyber do canto sai do mesmo desenho da animação principal, recortado com transparência (`cyber_canto.py`). O Core vem do `core_v3/animar.py`.
+- Os avatares de cada fala viram vídeos transparentes (VP9) guardados em `capturas/<vídeo>/core/` e `capturas/<vídeo>/cyber/`. Eles só são desenhados de novo quando o WAV da fala muda.
+- O Core do canto sai do mesmo desenho da animação principal, recortado com transparência (`core_canto.py`). O Cyber vem do `cyber_v3/animar.py`.
 
 ## 4. Dicas
 

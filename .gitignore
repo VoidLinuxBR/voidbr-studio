@@ -6,8 +6,8 @@ __pycache__/
 # Mídia gerada pelo Studio
 exportados/
 capturas/
-audio/cyber/
 audio/core/
+audio/cyber/
 projetos/*/vozes/
 *.mp4
 *.mkv

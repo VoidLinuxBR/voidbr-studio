@@ -3,7 +3,7 @@ narra N1601
 $ cd ~/local-hello
 $ pkgmake-docker --help
 narra N1602
-core C1601
+cyber C1601
 tempo 3600
 $ pkgmake-docker -s
 pausa 2

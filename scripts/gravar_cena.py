@@ -18,10 +18,10 @@ Arquivo de cena (uma instrução por linha):
     depois                      o que vem a seguir só aparece quando a fala atual terminar
     preparar  …  fim            comandos rodados ANTES de gravar (não aparecem no vídeo)
     teclas Down PageDown Ctrl+X "texto"   aperta teclas (nomes ou texto entre aspas; Backspace*7 repete)
-    narra N0603 [cyber]         a fala N0603 do Cyber começa aqui (o vídeo espera a fala anterior acabar);
-                                com "cyber", ele aparece no canto inferior esquerdo enquanto fala
+    narra N0603 [core]         a fala N0603 do Core começa aqui (o vídeo espera a fala anterior acabar);
+                                com "core", ele aparece no canto inferior esquerdo enquanto fala
                                 (na primeira fala de cada cena ele já aparece sozinho)
-    core C0601 [esquerda]       o Core entra aqui com a fala C0601 (canto inferior direito, ou esquerdo)
+    cyber C0601 [esquerda]       o Cyber entra aqui com a fala C0601 (canto inferior direito, ou esquerdo)
     responder "regex" teclas…   responde sozinho quando a saída terminar com esse padrão
                                 (perguntas de sim/não, como [S/n] ou "Ativar? [s/N]:", são respondidas com sim)
     aguardar                    espera o prompt voltar (por exemplo, depois de sair do nano)
@@ -67,9 +67,9 @@ def ler_cena(path):
             acoes.append(('teclas', shlex.split(arg), n))
         elif cmd in ('pausa', 'tempo', 'encurtar'):
             acoes.append((cmd, float(arg), n))
-        elif cmd in ('narra', 'core'):
+        elif cmd in ('narra', 'cyber'):
             partes = arg.split()
-            extra = ('direita', 'esquerda') if cmd == 'core' else ('cyber',)
+            extra = ('direita', 'esquerda') if cmd == 'cyber' else ('core',)
             if not partes or not re.fullmatch(r'[DNC]\d{4}', partes[0]) or len(partes) > 2 or (len(partes) == 2 and partes[1] not in extra):
                 sys.exit(f'{path.name}, linha {n}: use "{cmd} N0603" [{"|".join(extra)}]')
             acoes.append((cmd, ':'.join(partes), n))
@@ -274,7 +274,7 @@ def main():
                     m = s.prompts
                     s.enviar(linha, 0.5)                  # aparece de uma vez, como colado
                     s.enviar('\x03'); s.esperar_prompt(m, 10)
-            elif tipo in ('narra', 'core'):
+            elif tipo in ('narra', 'cyber'):
                 s.eventos.append([round(time.monotonic() - s.t0, 4), 'm', f'{tipo}:{arg}'])
             elif tipo == 'responder':
                 s.respostas.insert(0, arg)

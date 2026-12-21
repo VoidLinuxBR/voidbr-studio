@@ -1,7 +1,0 @@
-Execute na pasta do projeto (~/VoidBR-Studio)
-.venv/bin/python scripts/cyber_v6/animar.py servidores
-.venv/bin/python scripts/cyber_v6/animar.py reunioes --audio audio/referencias/Cyber_Hybrid_V2.wav
-.venv/bin/python scripts/cyber_v6/animar.py servidores --texto "Bem-vindos ao Void Bê Erre."
-O modo --texto usa scripts/voz.sh e envia o texto ao serviço online Edge-TTS. Com áudio pronto a animação é local.
-Mantenha cenarios/servidores/Servidores_Cyber.png e cenarios/servidores/Servidores_Fundo.png. Requer NumPy, FFmpeg, ffprobe, g++ e Python como na V5.
-O vídeo fica em uma nova pasta dentro de exportados/animacoes. O áudio é processado inteiro na memória. Duração arredondada para cima a 24 fps. O bico acompanha intensidade, sem análise de fonemas.

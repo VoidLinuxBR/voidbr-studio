@@ -1,4 +1,4 @@
-// Core: juntas independentes, visor digital e mandíbula. Coordenadas em meia resolução.
+// Cyber: juntas independentes, visor digital e mandíbula. Coordenadas em meia resolução.
 #include <cmath>
 #include <algorithm>
 using namespace std;

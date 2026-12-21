@@ -13,7 +13,7 @@ narra N0503
 pausa 8
 teclas PageDown
 pausa 6
-core C0501
+cyber C0501
 narra N0504
 pausa 2
 teclas Ctrl+X
@@ -23,7 +23,7 @@ narra N0505
 responder "passphrase[^:]*:\s*$" Enter
 $ pkgmake --gen-key
 narra N0506
-core C0502
+cyber C0502
 narra N0507
 $ pkgmake -p
 pausa 2

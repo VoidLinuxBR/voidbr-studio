@@ -29,9 +29,9 @@ def animate(w,h,g,times,room='servidores'):
     wav(w/'host.wav',h)
     wav(w/'guest.wav',g[(first+11)*2000:(last-14)*2000])
     procs=[]
-    for actor,sound,offset in [('core','guest',first),('cyber','host',0)]:
+    for actor,sound,offset in [('cyber','guest',first),('core','host',0)]:
         cues=json.dumps([[(s-offset)/24,(e-offset)/24] for s,e in times])
-        cmd=[sys.executable,base/actor/'animar.py']+([room] if actor=='cyber' else [])+['--audio',w/(sound+'.wav')]
+        cmd=[sys.executable,base/actor/'animar.py']+([room] if actor=='core' else [])+['--audio',w/(sound+'.wav')]
         procs.append(sp.Popen(cmd,env=dict(os.environ,VOIDBR_INTER=str(w),DUO_TIMES=cues)))
     if any([p.wait() for p in procs]):raise RuntimeError('Erro ao gerar personagens')
 def render(inputs,filters,dest,audio_map):
@@ -58,27 +58,27 @@ def script():
     if not name or '/' in name or name.startswith('.'):raise ValueError('Nome inválido')
     rows=[]
     while True:
-        a=input('C Cyber | R Core | S salvar | 0 cancelar > ').lower()
+        a=input('C Core | R Cyber | S salvar | 0 cancelar > ').lower()
         if a=='0':raise SystemExit
         if a=='s':
-            if {x.split('|')[0] for x in rows}!={'cyber','core'}:print('Inclua os dois personagens.');continue
+            if {x.split('|')[0] for x in rows}!={'core','cyber'}:print('Inclua os dois personagens.');continue
             p=folder/(name+'.txt')
             with p.open('x') as f:f.write('\n'.join(rows)+'\n')
             return p
         if a not in ('c','r'):continue
         line=input('Texto > ').strip()
-        if line:rows.append(('cyber' if a=='c' else 'core')+'|texto|'+line)
+        if line:rows.append(('core' if a=='c' else 'cyber')+'|texto|'+line)
 def dialogue(w):
     path=script()
     lines=[]
     for i,line in enumerate(path.read_text(encoding='utf-8-sig').splitlines(),1):
         if not line.strip() or line.lstrip().startswith('#'):continue
         parts=[s.strip() for s in line.split('|',2)]
-        if len(parts)!=3 or parts[0] not in ('cyber','core') or parts[1] not in ('texto','audio') or not parts[2]:raise ValueError(f'Linha {i} inválida')
+        if len(parts)!=3 or parts[0] not in ('core','cyber') or parts[1] not in ('texto','audio') or not parts[2]:raise ValueError(f'Linha {i} inválida')
         if parts[1]=='audio' and not Path(parts[2]).expanduser().is_file():raise ValueError(f'Áudio ausente na linha {i}')
         lines.append(parts)
         print(*parts)
-    if len(set(a for a,k,s in lines))!=2:raise ValueError('Inclua Cyber e Core')
+    if len(set(a for a,k,s in lines))!=2:raise ValueError('Inclua Core e Cyber')
     room='reunioes' if input('Enter servidores | R reuniões > ').lower()=='r' else 'servidores'
     if any(k=='texto' for a,k,s in lines) and not approved():raise SystemExit
     data=[]
@@ -91,16 +91,16 @@ def dialogue(w):
         x=audio(Path(s).expanduser().resolve())
         if not x.size:raise ValueError('Áudio vazio')
         end=pos+(len(x)+1999)//2000
-        if a=='core':times.append((pos-11,end+14))
+        if a=='cyber':times.append((pos-11,end+14))
         data.append((a,pos*2000,x))
         pos=end+13
     h=np.zeros((pos+15)*2000,dtype='<i2')
     g=np.zeros_like(h)
-    for a,i,x in data:(h if a=='cyber' else g)[i:i+len(x)]=x
+    for a,i,x in data:(h if a=='core' else g)[i:i+len(x)]=x
     wav(w/'mix.wav',h+g)
     animate(w,h,g,times,room)
     fx=[f'[1:v]scale=540:540:flags=lanczos,format=rgba,settb=1/24,setpts=PTS-STARTPTS+{times[0][0]}[g]','[0:v][g]overlay=95:295:repeatlast=0:eof_action=pass[out]']
-    render([w/'Cyber.mp4',w/'Core.mov',w/'mix.wav'],fx,w/'final.mp4','2:a')
+    render([w/'Core.mp4',w/'Cyber.mov',w/'mix.wav'],fx,w/'final.mp4','2:a')
 def seconds(s):
     a=[float(n) for n in s.replace(',','.').split(':')]
     if not 1<=len(a)<=3 or any(n<0 for n in a) or any(n>=60 for n in a[1:]):raise ValueError('Tempo inválido')

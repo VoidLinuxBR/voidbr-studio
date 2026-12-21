@@ -5,14 +5,14 @@ Todas as falas dos vídeos são geradas pelo **Edge-TTS** (voz `pt-BR-AntonioNeu
 ## 1. Como uma fala vira voz (`scripts/voz.sh`)
 
 ```sh
-bash scripts/voz.sh cyber "Texto da fala"
 bash scripts/voz.sh core  "Texto da fala"
+bash scripts/voz.sh cyber "Texto da fala"
 ```
 
 | Personagem | Edge-TTS | Filtros (FFmpeg) |
 |---|---|---|
-| Cyber | ritmo +0%, tom +0 Hz | tremolo 35 Hz (profundidade 0,25), eco de 24 ms, **loudnorm −18 LUFS** |
-| Core | ritmo +10%, tom +25 Hz | passa-altas de 180 Hz, tremolo 45 Hz (0,7), eco de 35 ms |
+| Core | ritmo +0%, tom +0 Hz | tremolo 35 Hz (profundidade 0,25), eco de 24 ms, **loudnorm −18 LUFS** |
+| Cyber | ritmo +10%, tom +25 Hz | passa-altas de 180 Hz, tremolo 45 Hz (0,7), eco de 35 ms |
 
 A saída é um WAV de **48 kHz, mono, 16 bits**. O script imprime o caminho do arquivo na última linha.
 
@@ -30,12 +30,12 @@ Por exemplo:
 
 ```
 # Cena 4
-N0401|cyber|Agora sim. O jeito recomendado é com o vê instól, pelo repositório do Void bê erre, porque assim o pê cá gê meique se atualiza junto com o sistema.
-C0401|core|Repare: não tem súdo na frente! O vê instól chama o súdo sozinho, só na hora de mexer no sistema.
+N0401|core|Agora sim. O jeito recomendado é com o vê instól, pelo repositório do Void bê erre, porque assim o pê cá gê meique se atualiza junto com o sistema.
+C0401|cyber|Repare: não tem súdo na frente! O vê instól chama o súdo sozinho, só na hora de mexer no sistema.
 ```
 
 - As linhas que começam com `#` são comentários.
-- O personagem é `cyber` ou `core`.
+- O personagem é `core` ou `cyber`.
 - O código segue as regras do documento 00: `D`, `N` ou `C`, mais quatro dígitos.
 
 O texto aqui **não é o do roteiro**: é a versão escrita para o Edge-TTS pronunciar certo. O roteiro `.md` guarda a forma correta de ler. Ao mudar uma fala, mude nos dois lugares.
@@ -57,7 +57,7 @@ O Edge-TTS lê nomes técnicos do jeito errado. Estas grafias resolveram os caso
 | AUR | á u érre |
 | GNU Hello | Guinu Rélou |
 | sudo | súdo |
-| Cyber (na voz do Core) | Sáiber |
+| Core (na voz do Cyber) | Core |
 
 Regras práticas:
 
@@ -108,13 +108,13 @@ O relatório aparece na tela e é salvo em `projetos/<vídeo>/conferencia.txt`:
 O script ignora diferenças só de grafia: compara as palavras por uma chave fonética e usa um glossário de termos técnicos. Mesmo assim, a decisão final é de ouvido. Toque a fala apontada:
 
 ```sh
-ffplay -autoexit projetos/pkgmake/vozes/N0503_cyber.wav
+ffplay -autoexit projetos/pkgmake/vozes/N0503_core.wav
 ```
 
 Se estiver errada, ajuste a grafia no `narracao.txt` e gere de novo só ela.
 
 ## 5. Volume
 
-- Cada fala do Cyber sai em −18 LUFS do `voz.sh`.
+- Cada fala do Core sai em −18 LUFS do `voz.sh`.
 - O diálogo do estúdio (opção 13) nivela de novo as falas dos dois personagens em −18 LUFS.
 - No fim, a montagem mede o vídeo inteiro e leva tudo para **−14 LUFS**, o nível do YouTube, com picos até −1,5 dBTP (documento 06).

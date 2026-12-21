@@ -6,8 +6,8 @@ Grave a cena no seu terminal com o asciinema e renderize aqui:
     asciinema rec capturas/pkgmake/cena06.cast
     .venv/bin/python scripts/terminal_cast.py capturas/pkgmake/cena06.cast
 
-Sai capturas/pkgmake/cena06.mp4 (1920×1080, 24 fps), com a narração do Cyber e o Core, pronto para a
-montagem final (Cyber e Core já entram no vídeo). Funciona com programas de tela cheia
+Sai capturas/pkgmake/cena06.mp4 (1920×1080, 24 fps), com a narração do Core e o Cyber, pronto para a
+montagem final (Core e Cyber já entram no vídeo). Funciona com programas de tela cheia
 (nano, less), cores e barras de progresso, porque a gravação passa por um
 emulador de terminal de verdade (pyte).
 
@@ -133,36 +133,36 @@ def comprimir(eventos, max_pausa, velocidade):
 
 
 ROOT = Path(__file__).resolve().parents[1]   # pasta do projeto, com qualquer nome
-CORE_EXTRA = 25 / 24      # o Core entra 0,46 s antes da fala e sai 0,58 s depois (opção 11)
+CYBER_EXTRA = 25 / 24      # o Cyber entra 0,46 s antes da fala e sai 0,58 s depois (opção 11)
 
 
-FOLGA_CYBER = 0.4         # o vídeo do Cyber começa 0,4 s antes da fala (cyber_canto.py)
+FOLGA_CORE = 0.4         # o vídeo do Core começa 0,4 s antes da fala (core_canto.py)
 
 
-def cyber_mov(wav, pasta):
-    """Vídeo transparente (VP9) do Cyber para esta fala; refeito só se a fala mudou."""
+def core_mov(wav, pasta):
+    """Vídeo transparente (VP9) do Core para esta fala; refeito só se a fala mudou."""
     mov = pasta / (wav.stem + '.webm')
     if not mov.is_file() or mov.stat().st_mtime < wav.stat().st_mtime:
         pasta.mkdir(parents=True, exist_ok=True)
-        print(f'  Cyber no canto: desenhando {wav.stem}...', flush=True)
-        sp.run([sys.executable, str(Path(__file__).with_name('cyber_canto.py')), str(wav), str(mov)],
+        print(f'  Core no canto: desenhando {wav.stem}...', flush=True)
+        sp.run([sys.executable, str(Path(__file__).with_name('core_canto.py')), str(wav), str(mov)],
                check=True, stdout=sp.DEVNULL)
     return mov
 
 
-CORE_LEAD = 11 / 24       # o Core entra 11 quadros antes de começar a falar (core_v3/animar.py)
+CYBER_LEAD = 11 / 24       # o Cyber entra 11 quadros antes de começar a falar (cyber_v3/animar.py)
 
 
-def core_mov(wav, pasta):
-    """Vídeo transparente (VP9, 410 px) do Core para esta fala, desenhado pelo core_v3/animar.py."""
+def cyber_mov(wav, pasta):
+    """Vídeo transparente (VP9, 410 px) do Cyber para esta fala, desenhado pelo cyber_v3/animar.py."""
     mov = pasta / (wav.stem + '.webm')
     if not mov.is_file() or mov.stat().st_mtime < wav.stat().st_mtime:
         pasta.mkdir(parents=True, exist_ok=True)
-        print(f'  Core: desenhando {wav.stem}...', flush=True)
-        with tempfile.TemporaryDirectory(prefix='voidbr-core-') as tmp:
-            sp.run([sys.executable, str(ROOT / 'scripts/core_v3/animar.py'), '--audio', str(wav)], check=True,
+        print(f'  Cyber: desenhando {wav.stem}...', flush=True)
+        with tempfile.TemporaryDirectory(prefix='voidbr-cyber-') as tmp:
+            sp.run([sys.executable, str(ROOT / 'scripts/cyber_v3/animar.py'), '--audio', str(wav)], check=True,
                    env=dict(os.environ, VOIDBR_INTER=tmp), stdout=sp.DEVNULL)
-            sp.run(['ffmpeg', '-v', 'error', '-y', '-i', str(Path(tmp) / 'Core.mov'), '-an',
+            sp.run(['ffmpeg', '-v', 'error', '-y', '-i', str(Path(tmp) / 'Cyber.mov'), '-an',
                     '-vf', 'scale=410:410:flags=lanczos', '-c:v', 'libvpx-vp9', '-pix_fmt', 'yuva420p', '-b:v', '0',
                     '-crf', '22', '-row-mt', '1', '-deadline', 'good', '-cpu-used', '4', '-auto-alt-ref', '0', str(mov)],
                    check=True)
@@ -174,10 +174,10 @@ def duracao(wav):
 
 
 def encaixar_vozes(eventos, vozes):
-    """Marcas 'narra:N0603' e 'core:C0601[:lado]' gravadas na cena: segura a tela até a fala
-    anterior terminar, para nenhuma voz atropelar a outra. Devolve eventos, falas do Cyber,
-    entradas do Core e o instante em que a última voz acaba."""
-    out, falas, cores, livre, atraso = [], [], [], 0.0, 0.0
+    """Marcas 'narra:N0603' e 'cyber:C0601[:lado]' gravadas na cena: segura a tela até a fala
+    anterior terminar, para nenhuma voz atropelar a outra. Devolve eventos, falas do Core,
+    entradas do Cyber e o instante em que a última voz acaba."""
+    out, falas, cybers, livre, atraso = [], [], [], 0.0, 0.0
     for t, tipo, dado in eventos:
         t += atraso
         if tipo != 'm':
@@ -188,20 +188,20 @@ def encaixar_vozes(eventos, vozes):
             if t < livre:
                 atraso += livre - t
             continue
-        if quem not in ('narra', 'core'):
+        if quem not in ('narra', 'cyber'):
             continue
-        wav = vozes / f'{cod}_{"cyber" if quem == "narra" else "core"}.wav'
+        wav = vozes / f'{cod}_{"core" if quem == "narra" else "cyber"}.wav'
         if not wav.is_file():
             print(f'  aviso: falta {wav.name}; a marca {cod} foi ignorada', flush=True); continue
         if t < livre:
             atraso += livre - t; t = livre
         d = duracao(wav)
         if quem == 'narra':
-            falas.append((t, wav, lado == 'cyber')); livre = t + d + 0.4
+            falas.append((t, wav, lado == 'core')); livre = t + d + 0.4
         else:
             t = round(t, 2)
-            cores.append((t, wav, lado or 'direita')); livre = t + CORE_EXTRA + d + 0.4
-    return out, falas, cores, livre
+            cybers.append((t, wav, lado or 'direita')); livre = t + CYBER_EXTRA + d + 0.4
+    return out, falas, cybers, livre
 
 
 class Desenho:
@@ -290,8 +290,8 @@ def main():
     ap.add_argument('--final', type=float, default=2.0, help='segundos parados no fim (padrão 2)')
     ap.add_argument('--fonte', type=int, help='tamanho da fonte em pixels (padrão: automático)')
     ap.add_argument('--quadro', type=float, help='só salva a imagem deste segundo (.png)')
-    ap.add_argument('--vozes', type=Path, help='pasta dos WAVs das marcas narra/core (padrão: projetos/<projeto>/vozes)')
-    ap.add_argument('--sem-cyber', action='store_true', help='não mostra o Cyber no canto (só a voz)')
+    ap.add_argument('--vozes', type=Path, help='pasta dos WAVs das marcas narra/cyber (padrão: projetos/<projeto>/vozes)')
+    ap.add_argument('--sem-core', action='store_true', help='não mostra o Core no canto (só a voz)')
     a = ap.parse_args()
     if not a.cast.is_file():
         sys.exit(f'Não encontrei {a.cast}')
@@ -302,17 +302,17 @@ def main():
     eventos = espremer(comprimir(eventos, a.max_pausa, a.velocidade), a.max_comando)
     projeto = a.cast.resolve().parent.name
     vozes = a.vozes or ROOT / 'projetos' / projeto / 'vozes'
-    eventos, falas, cores, livre = encaixar_vozes(eventos, vozes)
-    if falas and not a.sem_cyber:   # o Cyber aparece sempre na primeira fala da cena
+    eventos, falas, cybers, livre = encaixar_vozes(eventos, vozes)
+    if falas and not a.sem_core:   # o Core aparece sempre na primeira fala da cena
         falas[0] = (falas[0][0], falas[0][1], True)
-    if a.sem_cyber:
+    if a.sem_core:
         falas = [(t, w, False) for t, w, _ in falas]
     tela = criar_tela(cols, rows)
     fluxo = pyte.Stream(tela)
     desenho = Desenho(cols, rows, a.fonte)
     fim = max((eventos[-1][0] if eventos else 0) + a.final, livre + 0.5)
     print(f'Terminal {cols}×{rows} • fonte {desenho.px}px • {len(eventos)} eventos • vídeo de {fim:.1f} s'
-          f' • {len(falas)} falas do Cyber ({sum(c for *_, c in falas)} com ele no canto) • {len(cores)} do Core', flush=True)
+          f' • {len(falas)} falas do Core ({sum(c for *_, c in falas)} com ele no canto) • {len(cybers)} do Cyber', flush=True)
 
     def aplicar(ev):
         _, tipo, dado = ev
@@ -365,22 +365,22 @@ def main():
         n_in = 1
         filtro = f'[0:v]fps={FPS},format=rgba[v0]'
         v = 0
-        # Cyber no canto inferior esquerdo (vídeo transparente do cyber_canto.py, guardado para reaproveitar)
+        # Core no canto inferior esquerdo (vídeo transparente do core_canto.py, guardado para reaproveitar)
         for t, wav, com in falas:
             if not com:
                 continue
-            mov = cyber_mov(wav, cache / 'cyber')
+            mov = core_mov(wav, cache / 'core')
             cmd += ['-c:v', 'libvpx-vp9', '-i', str(mov)]   # libvpx lê o canal alfa do VP9
             d = duracao(mov)
-            ini = t - FOLGA_CYBER
+            ini = t - FOLGA_CORE
             corte = f'trim=start={-ini:.3f},' if ini < 0 else ''
             filtro += (f';[{n_in}:v]{corte}format=rgba,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.3:alpha=1,'
                        f'fade=t=out:st={max(d - 0.35 - max(0, -ini), 0):.3f}:d=0.3:alpha=1,setpts=PTS+{max(ini, 0):.3f}/TB[cy{v}];'
                        f'[v{v}][cy{v}]overlay=40:H-h:eof_action=pass[v{v + 1}]')
             n_in += 1; v += 1
-        # Core no canto inferior direito, como a opção 11 (410 px, entra 11 quadros antes da fala)
-        for t, wav, lado in cores:
-            mov = core_mov(wav, cache / 'core')
+        # Cyber no canto inferior direito, como a opção 11 (410 px, entra 11 quadros antes da fala)
+        for t, wav, lado in cybers:
+            mov = cyber_mov(wav, cache / 'cyber')
             cmd += ['-c:v', 'libvpx-vp9', '-i', str(mov)]
             x = '40' if lado == 'esquerda' else 'W-w-40'
             filtro += (f';[{n_in}:v]format=rgba,setpts=PTS-STARTPTS+{t:.3f}/TB[co{v}];'
@@ -388,8 +388,8 @@ def main():
             n_in += 1; v += 1
         filtro += f';[v{v}]format=yuv420p[v]'
         mapa = ['-map', '[v]']
-        # vozes: narração do Cyber e falas do Core, cada uma no seu instante
-        vozes_audio = [(t, wav) for t, wav, _ in falas] + [(t + CORE_LEAD, wav) for t, wav, _ in cores]
+        # vozes: narração do Core e falas do Cyber, cada uma no seu instante
+        vozes_audio = [(t, wav) for t, wav, _ in falas] + [(t + CYBER_LEAD, wav) for t, wav, _ in cybers]
         if vozes_audio:
             rotulos = []
             for k, (t, wav) in enumerate(vozes_audio):

@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 if [[ $# != 2 || -z ${2//[[:space:]]/} ]]; then
-  echo 'Uso: voz.sh cyber|core "Texto da fala"' >&2
+  echo 'Uso: voz.sh core|cyber "Texto da fala"' >&2
   exit 2
 fi
 case "$1" in
-  cyber) ritmo=+0%; tom=+0Hz; filtro='aresample=48000,tremolo=f=35:d=0.25,aecho=0.8:0.95:24:0.17,loudnorm=I=-18:TP=-2:LRA=9' ;;
-  core) ritmo=+10%; tom=+25Hz; filtro='highpass=f=180,tremolo=f=45:d=0.7,aecho=0.8:0.7:35:0.25' ;;
-  *) echo 'Escolha cyber ou core.' >&2; exit 2 ;;
+  core) ritmo=+0%; tom=+0Hz; filtro='aresample=48000,tremolo=f=35:d=0.25,aecho=0.8:0.95:24:0.17,loudnorm=I=-18:TP=-2:LRA=9' ;;
+  cyber) ritmo=+10%; tom=+25Hz; filtro='highpass=f=180,tremolo=f=45:d=0.7,aecho=0.8:0.7:35:0.25' ;;
+  *) echo 'Escolha core ou cyber.' >&2; exit 2 ;;
 esac
 ROOT="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")/.." && pwd)"   # pasta do projeto
 tts="$ROOT/.venv/bin/edge-tts"

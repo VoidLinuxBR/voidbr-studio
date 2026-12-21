@@ -1,6 +1,6 @@
 # Diálogos no estúdio (opção 13)
 
-São as cenas em que o Cyber e o Core conversam na sala de servidores: abertura, explicações de conceito e encerramento. O Cyber fica no centro do cenário e o Core, ao lado (540×540 px, na posição 95,295). Cada um mexe o bico e gesticula na sua própria fala.
+São as cenas em que o Core e o Cyber conversam na sala de servidores: abertura, explicações de conceito e encerramento. O Core fica no centro do cenário e o Cyber, ao lado (540×540 px, na posição 95,295). Cada um mexe o bico e gesticula na sua própria fala.
 
 ## 1. O arquivo do diálogo (`roteiros/dupla/<nome>.txt`)
 
@@ -12,7 +12,7 @@ personagem|tipo|conteúdo
 
 | Campo | Valores |
 |---|---|
-| personagem | `cyber` ou `core` |
+| personagem | `core` ou `cyber` |
 | tipo | `audio` (um WAV já gerado) ou `texto` (gera a voz na hora pelo Edge-TTS) |
 | conteúdo | o caminho do WAV ou o texto da fala |
 
@@ -20,12 +20,12 @@ Nos vídeos, use sempre **`audio`** com os WAVs de `projetos/<vídeo>/vozes/`. A
 
 ```
 # VoidBR • pkgmake • Cena 1 — O que é o pkgmake
-# Core: Cyber, antes de começar: como o pkgmake sabe o que fazer com um programa?
-core|audio|projetos/pkgmake/vozes/D0101_core.wav
-# Cyber: Por uma receita, Core. É um arquivo chamado PKGFILE. …
-cyber|audio|projetos/pkgmake/vozes/D0102_cyber.wav
-cyber|audio|projetos/pkgmake/vozes/D0103_cyber.wav
-core|audio|projetos/pkgmake/vozes/D0104_core.wav
+# Cyber: Core, antes de começar: como o pkgmake sabe o que fazer com um programa?
+cyber|audio|projetos/pkgmake/vozes/D0101_cyber.wav
+# Core: Por uma receita, Cyber. É um arquivo chamado PKGFILE. …
+core|audio|projetos/pkgmake/vozes/D0102_core.wav
+core|audio|projetos/pkgmake/vozes/D0103_core.wav
+cyber|audio|projetos/pkgmake/vozes/D0104_cyber.wav
 ```
 
 O diálogo precisa ter **os dois personagens**. As linhas com `#` são comentários; vale a pena repetir neles o texto da fala, para ler o arquivo sem abrir o roteiro.

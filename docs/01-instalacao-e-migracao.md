@@ -12,7 +12,7 @@ Na estação nova, o projeto fica em **`~/VoidBR-Studio`**. Na estação antiga,
 | **uv** | instala o Python 3.12 e cria a `.venv` do projeto |
 | **Python 3.12 na `.venv`** | todos os scripts: NumPy, Pillow, pyte, edge-tts e, opcionalmente, faster-whisper |
 | **FFmpeg** (com `ffprobe`, `ffplay`, libx264 e libvpx) | áudio, vídeo e os avatares transparentes (VP9) |
-| **g++** (C++17) | as animações compilam `cyber.cpp` e `core.cpp` a cada execução |
+| **g++** (C++17) | as animações compilam `core.cpp` e `cyber.cpp` a cada execução |
 | **fontconfig + DejaVu** | fontes do terminal e dos slides (`DejaVu Sans` e `DejaVu Sans Mono`) |
 | **OpenSSH** | acesso à VM de gravação das cenas de terminal |
 | **Internet** | o Edge-TTS gera as vozes online; o Whisper baixa o modelo na primeira vez |
@@ -190,16 +190,16 @@ O esperado:
 Depois, um teste de cada parte:
 
 ```sh
-bash scripts/voz.sh cyber "Teste de voz do Cyber."                      # precisa de internet; mostra o WAV gerado
+bash scripts/voz.sh core "Teste de voz do Core."                      # precisa de internet; mostra o WAV gerado
 .venv/bin/python scripts/montar_video.py --slides                       # gera os slides do pkgmake
 .venv/bin/python scripts/gravar_cena.py projetos/pkgmake/cenas/cena03.txt --simular   # mostra a cena sem rodar nada
 ssh voidbr fastfetch --logo none                                        # VM acessível
 ```
 
-Por último, para confirmar que a animação e a montagem funcionam na máquina nova, refaça só o trecho da cena 9. Ele desenha o Cyber e usa o FFmpeg:
+Por último, para confirmar que a animação e a montagem funcionam na máquina nova, refaça só o trecho da cena 9. Ele desenha o Core e usa o FFmpeg:
 
 ```sh
-rm -f capturas/pkgmake/cyber/N0901_cyber.webm
+rm -f capturas/pkgmake/core/N0901_core.webm
 .venv/bin/python scripts/montar_video.py --so 09
 ```
 

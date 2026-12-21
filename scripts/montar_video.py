@@ -2,7 +2,7 @@
 """VoidBR Studio • montagem final do vídeo do pkgmake.
 
 Junta os 4 diálogos do estúdio e as 13 cenas de terminal na ordem do roteiro, gera a
-cena 9 (tabela de opções com a narração do Cyber), põe os slides por cima no momento
+cena 9 (tabela de opções com a narração do Core), põe os slides por cima no momento
 certo e calcula os capítulos do YouTube com os tempos reais.
 
     .venv/bin/python scripts/montar_video.py              monta tudo
@@ -22,7 +22,7 @@ import argparse, json, os, re, subprocess as sp, sys, tempfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import terminal_cast as tc                      # visual do Studio, Cyber no canto, leitura do .cast
+import terminal_cast as tc                      # visual do Studio, Core no canto, leitura do .cast
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]   # pasta do projeto, com qualquer nome
@@ -163,12 +163,12 @@ def tempos_cena(cast):
     (com os mesmos padrões que o gravar_cena.py usa)."""
     _, _, eventos = tc.ler_cast(cast)
     eventos = tc.espremer(tc.comprimir(eventos, 1.5, 1.0), 8.0)
-    _, falas, cores, _ = tc.encaixar_vozes(eventos, ROOT / 'projetos' / PROJ / 'vozes')
+    _, falas, cybers, _ = tc.encaixar_vozes(eventos, ROOT / 'projetos' / PROJ / 'vozes')
     out = {}
     for t, wav, _ in falas:
         out[wav.stem.split('_')[0]] = (t, t + tc.duracao(wav))
-    for t, wav, _ in cores:
-        out[wav.stem.split('_')[0]] = (t + tc.CORE_LEAD, t + tc.CORE_LEAD + tc.duracao(wav))
+    for t, wav, _ in cybers:
+        out[wav.stem.split('_')[0]] = (t + tc.CYBER_LEAD, t + tc.CYBER_LEAD + tc.duracao(wav))
     return out
 
 
@@ -297,7 +297,7 @@ def entradas(tipo, fonte_, slide):
     if tipo == 'cena':
         cena = ROOT / 'capturas' / PROJ / f'{fonte_}.mp4'
         return [cena] + ([cena.with_suffix('.cast')] if slide else []) + [Path(__file__)]
-    return [vozes / f'{c}_cyber.wav' for c in fonte_] + [Path(__file__)]
+    return [vozes / f'{c}_core.wav' for c in fonte_] + [Path(__file__)]
 
 
 def finalizar(cmd_entradas, filtro_v, filtro_a, dur, saida):
@@ -352,20 +352,20 @@ def trecho_video(num, tipo, fonte_, slide, pasta, slides):
 
 
 def trecho_slide(num, codigos, slide, pasta, slides):
-    """Cena 9: o slide inteiro, com as falas em sequência e o Cyber no canto na primeira."""
+    """Cena 9: o slide inteiro, com as falas em sequência e o Core no canto na primeira."""
     vozes = ROOT / 'projetos' / PROJ / 'vozes'
-    wavs = [vozes / f'{c}_cyber.wav' for c in codigos]
+    wavs = [vozes / f'{c}_core.wav' for c in codigos]
     t, inicios = 0.8, []
     for w in wavs:
         inicios.append(t)
         t += tc.duracao(w) + 0.6
     dur = t + 1.4
     ent = ['-loop', '1', '-framerate', FPS, '-t', f'{dur:.3f}', '-i', slides[slide[0]]]
-    mov = tc.cyber_mov(wavs[0], ROOT / 'capturas' / PROJ / 'cyber')
+    mov = tc.core_mov(wavs[0], ROOT / 'capturas' / PROJ / 'core')
     ent += ['-c:v', 'libvpx-vp9', '-i', mov]
     for w in wavs:
         ent += ['-i', w]
-    ini = inicios[0] - tc.FOLGA_CYBER
+    ini = inicios[0] - tc.FOLGA_CORE
     dm = duracao(mov)
     fv = (f'[0:v]fps={FPS},format=rgba[b0];[1:v]format=rgba,setpts=PTS-STARTPTS,fade=t=in:st=0:d=0.3:alpha=1,'
           f'fade=t=out:st={max(dm - 0.35, 0):.3f}:d=0.3:alpha=1,setpts=PTS+{ini:.3f}/TB[cy];'

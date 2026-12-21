@@ -2,16 +2,16 @@ from pathlib import Path
 import argparse,ctypes as C,subprocess as sp,tempfile,math
 import numpy as np
 root=Path(__file__).resolve().parents[2]
-cli=argparse.ArgumentParser(description='Dica do Core em MOV transparente, 24 fps')
+cli=argparse.ArgumentParser(description='Dica do Cyber em MOV transparente, 24 fps')
 grp=cli.add_mutually_exclusive_group()
 grp.add_argument('--texto')
 grp.add_argument('--audio',type=Path)
 cli.add_argument('--sem-transicao',action='store_true')
 args=cli.parse_args()
-img=root/'avatar/personagens/Sudo_Core.png'
-wav=args.audio or root/'audio/referencias/Core_Robot_03.wav'
+img=root/'avatar/personagens/Sudo_Cyber.png'
+wav=args.audio or root/'audio/referencias/Cyber_Robot_03.wav'
 if args.texto:
-    wav=Path(sp.check_output(['bash',str(root/'scripts/voz.sh'),'core',args.texto],text=True).strip().splitlines()[-1])
+    wav=Path(sp.check_output(['bash',str(root/'scripts/voz.sh'),'cyber',args.texto],text=True).strip().splitlines()[-1])
 if not wav.is_file():cli.error(f'Falta {wav}')
 ff=['ffmpeg','-nostdin','-v','error']
 def raw(path,*opts):
@@ -56,17 +56,17 @@ def _nova(pasta,nome,ext):
         destino=pasta/(nome+'_'+stamp+('' if not i else '_'+str(i))+ext)
         if not destino.exists():return destino
     raise RuntimeError('Sem nome disponível')
-folder=root/'exportados/core'
+folder=root/'exportados/cyber'
 folder.mkdir(parents=True,exist_ok=True)
-out=Path(_os.environ['VOIDBR_INTER'])/'Core.mov' if 'VOIDBR_INTER' in _os.environ else _nova(folder,'Core_V3','.mov')
+out=Path(_os.environ['VOIDBR_INTER'])/'Cyber.mov' if 'VOIDBR_INTER' in _os.environ else _nova(folder,'Cyber_V3','.mov')
 n=768
 dst=np.empty((n,n,4),dtype=np.uint8)
 def ease(x):
     x=min(1,max(0,x))
     return x*x*(3-2*x)
 with tempfile.TemporaryDirectory() as tmp:
-    lib=Path(tmp)/'core.so'
-    sp.run(['g++','-std=c++17','-O3','-shared','-fPIC',str(Path(__file__).with_name('core.cpp')),'-o',str(lib)],check=True)
+    lib=Path(tmp)/'cyber.so'
+    sp.run(['g++','-std=c++17','-O3','-shared','-fPIC',str(Path(__file__).with_name('cyber.cpp')),'-o',str(lib)],check=True)
     render=C.CDLL(str(lib)).render
     render.argtypes=[C.c_void_p,C.c_void_p,C.c_int]+[C.c_float]*12
     render.restype=None

@@ -7,7 +7,7 @@
 #
 # Cada fala vira projetos/pkgmake/vozes/<código>_<personagem>.wav (48 kHz, mono),
 # com o texto usado ao lado (.txt). As falas são enviadas ao Edge-TTS (online)
-# pelo scripts/voz.sh, com os mesmos perfis de voz do Cyber e do Core.
+# pelo scripts/voz.sh, com os mesmos perfis de voz do Core e do Cyber.
 set -euo pipefail
 
 P="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"   # projetos/<vídeo>
@@ -30,7 +30,7 @@ done
 ids=(); papeis=(); textos=(); pend=()
 while IFS='|' read -r id papel texto; do
   [[ -z ${id// } || $id == \#* ]] && continue
-  [[ $id =~ ^[DNC][0-9]{4}$ && ( $papel == cyber || $papel == core ) && -n $texto ]] ||
+  [[ $id =~ ^[DNC][0-9]{4}$ && ( $papel == core || $papel == cyber ) && -n $texto ]] ||
     { echo "Linha inválida no narracao.txt: $id|$papel|…" >&2; exit 1; }
   ids+=("$id"); papeis+=("$papel"); textos+=("$texto")
   base="$VOZES/${id}_$papel"
@@ -79,6 +79,6 @@ for i in "${!ids[@]}"; do
 done
 echo
 awk -v d="${soma[D]}" -v n="${soma[N]}" -v c="${soma[C]}" 'BEGIN{
-  printf "Diálogos no estúdio  %5.1f min\nNarração no terminal %5.1f min\nDicas do Core        %5.1f min\nTotal de fala        %5.1f min\n",d/60,n/60,c/60,(d+n+c)/60}'
+  printf "Diálogos no estúdio  %5.1f min\nNarração no terminal %5.1f min\nDicas do Cyber        %5.1f min\nTotal de fala        %5.1f min\n",d/60,n/60,c/60,(d+n+c)/60}'
 (( falta )) && echo "Faltam $falta fala(s)."
 exit 0

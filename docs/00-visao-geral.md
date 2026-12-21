@@ -14,8 +14,8 @@ O primeiro vídeo produzido assim é o do **pkgmake** (16:32, 18 capítulos). Es
 
 | Personagem | Papel | Voz (Edge-TTS, `pt-BR-AntonioNeural`) | Onde aparece |
 |---|---|---|---|
-| **Sudo Cyber** | apresentador | perfil "Hybrid V2": ritmo normal, tremolo de 35 Hz, eco de 24 ms | no centro do estúdio e no canto inferior esquerdo das cenas de terminal |
-| **Sudo Core** | ajudante, faz perguntas e reações curtas | perfil "Robot 03": 10% mais rápido, tom +25 Hz, filtro robótico | ao lado do Cyber no estúdio e no canto inferior direito das cenas de terminal |
+| **Sudo Core** | apresentador | perfil "Hybrid V2": ritmo normal, tremolo de 35 Hz, eco de 24 ms | no centro do estúdio e no canto inferior esquerdo das cenas de terminal |
+| **Sudo Cyber** | ajudante, faz perguntas e reações curtas | perfil "Robot 03": 10% mais rápido, tom +25 Hz, filtro robótico | ao lado do Core no estúdio e no canto inferior direito das cenas de terminal |
 
 As artes originais ficam em `avatar/personagens/` e as fichas em `avatar/referencias/`. As amostras de voz ficam em `audio/referencias/`.
 
@@ -25,7 +25,7 @@ Um vídeo é uma sequência de **trechos**, e cada trecho é de um destes tipos:
 
 | Tipo | O que é | Como é feito |
 |---|---|---|
-| **Estúdio (diálogo)** | Cyber e Core conversando na sala de servidores | opção **13** do menu, a partir de `roteiros/dupla/<nome>.txt` |
+| **Estúdio (diálogo)** | Core e Cyber conversando na sala de servidores | opção **13** do menu, a partir de `roteiros/dupla/<nome>.txt` |
 | **Terminal** | comandos rodando de verdade, com narração e os avatares nos cantos | `scripts/gravar_cena.py`, a partir de `projetos/<vídeo>/cenas/cenaXX.txt` |
 | **Slide** | uma tabela ou diagrama no visual do Studio, com narração | gerado na montagem pelo `scripts/montar_video.py` |
 
@@ -55,11 +55,11 @@ Cada fala tem um código de 5 caracteres: **letra + número da cena (2 dígitos)
 
 | Letra | Significado | Exemplo |
 |---|---|---|
-| `D` | fala de um **diálogo** no estúdio (Cyber ou Core) | `D0103` — cena 1, 3ª fala |
-| `N` | **narração** do Cyber numa cena de terminal ou slide | `N0601` — cena 6, 1ª narração |
-| `C` | dica ou reação do **Core** numa cena de terminal | `C0201` — cena 2, 1ª fala do Core |
+| `D` | fala de um **diálogo** no estúdio (Core ou Cyber) | `D0103` — cena 1, 3ª fala |
+| `N` | **narração** do Core numa cena de terminal ou slide | `N0601` — cena 6, 1ª narração |
+| `C` | dica ou reação do **Cyber** numa cena de terminal | `C0201` — cena 2, 1ª fala do Cyber |
 
-O WAV de cada fala se chama `<código>_<personagem>.wav`, por exemplo `N0601_cyber.wav` e `C0201_core.wav`.
+O WAV de cada fala se chama `<código>_<personagem>.wav`, por exemplo `N0601_core.wav` e `C0201_cyber.wav`.
 
 ## Estrutura de pastas
 
@@ -69,10 +69,10 @@ O WAV de cada fala se chama `<código>_<personagem>.wav`, por exemplo `N0601_cyb
 ├── requirements.txt          pacotes Python da .venv
 ├── .venv/                    ambiente Python 3.12 (criado pelo uv; não vai na migração)
 ├── audio/
-│   ├── referencias/          amostras oficiais das vozes (Cyber_Hybrid_V2.wav, Core_Robot_03.wav)
-│   ├── cyber/  core/         falas avulsas geradas pelo menu (opções 01 e 02)
+│   ├── referencias/          amostras oficiais das vozes (Core_Hybrid_V2.wav, Cyber_Robot_03.wav)
+│   ├── core/  cyber/         falas avulsas geradas pelo menu (opções 01 e 02)
 ├── avatar/
-│   ├── personagens/          Sudo_Cyber_C1.png, Sudo_Core.png (artes usadas na animação)
+│   ├── personagens/          Sudo_Core_C1.png, Sudo_Cyber.png (artes usadas na animação)
 │   └── referencias/          fichas dos personagens
 ├── cenarios/
 │   ├── servidores/           sala de servidores (cenário principal)
@@ -89,18 +89,18 @@ O WAV de cada fala se chama `<código>_<personagem>.wav`, por exemplo `N0601_cyb
 ├── capturas/<vídeo>/
 │   ├── cenaXX.cast           gravação bruta do terminal (asciinema v2)
 │   ├── cenaXX.mp4            cena renderizada, com vozes e avatares
-│   ├── cyber/  core/         avatares de cada fala em vídeo transparente (cache)
+│   ├── core/  cyber/         avatares de cada fala em vídeo transparente (cache)
 │   └── montagem/             trechos preparados e slides (cache da montagem)
 ├── exportados/
 │   ├── episodios/            diálogos do estúdio e o vídeo final
-│   └── cyber/  core/         animações avulsas do menu
+│   └── core/  cyber/         animações avulsas do menu
 ├── docs/                     documentação
 └── scripts/
-    ├── voz.sh                texto → WAV com o perfil do Cyber ou do Core
-    ├── cyber_v6/             animação do Cyber (Python + cyber.cpp)
-    ├── core_v3/              animação do Core (Python + core.cpp)
+    ├── voz.sh                texto → WAV com o perfil do Core ou do Cyber
+    ├── core_v6/              animação do Core (Python + core.cpp)
+    ├── cyber_v3/             animação do Cyber (Python + cyber.cpp)
     ├── studio15/             diálogo no estúdio e lupa (opções 13 e 14)
-    ├── cyber_canto.py        Cyber com fundo transparente para as cenas de terminal
+    ├── core_canto.py         Core com fundo transparente para as cenas de terminal
     ├── gravar_cena.py        grava uma cena de terminal sozinho
     ├── terminal_cast.py      .cast → vídeo no visual do Studio
     └── montar_video.py       montagem final
@@ -117,7 +117,7 @@ O WAV de cada fala se chama `<código>_<personagem>.wav`, por exemplo `N0601_cyb
 | `02-menu-do-studio.md` | as opções do menu `voidbr` |
 | `03-vozes.md` | falas, grafia fonética, geração e conferência das vozes |
 | `04-cenas-de-terminal.md` | VM de gravação, linguagem das cenas, gravação e renderização |
-| `05-dialogos-no-estudio.md` | diálogos do Cyber e do Core (opção 13) |
+| `05-dialogos-no-estudio.md` | diálogos do Core e do Cyber (opção 13) |
 | `06-montagem-final.md` | junção, slides, volume e capítulos |
 | `07-novo-video.md` | passo a passo para produzir um vídeo novo |
 | `08-problemas-comuns.md` | erros já vistos e como resolver |

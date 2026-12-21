@@ -2,7 +2,7 @@
 # As falas N0203 e N0204 ficam no fim: no Kdenlive, a tabela de comparação entra por cima.
 narra N0201
 depois
-core C0201
+cyber C0201
 mostrar
 git clone https://github.com/void-linux/void-packages.git
 cd void-packages
@@ -12,7 +12,7 @@ cd void-packages
 fim
 narra N0202
 depois
-core C0202
+cyber C0202
 mostrar
 pkgmake new <pacote>      # cria a pasta com o PKGFILE
 cd local-<pacote>

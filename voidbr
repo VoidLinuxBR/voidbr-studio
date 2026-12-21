@@ -5,7 +5,7 @@ root=Path(__file__).resolve().parent   # pasta do projeto, com qualquer nome
 os.chdir(root)
 py=root/'.venv/bin/python'
 exp=root/'exportados'
-core=Path('audio/referencias/Core_Robot_03.wav')
+cyber=Path('audio/referencias/Cyber_Robot_03.wav')
 def run(*args):
     sp.run(args,check=True)
 def play(path):
@@ -21,9 +21,9 @@ def path(prompt):
     if not f.is_file():raise ValueError('Arquivo inválido')
     return f
 def voice(role):
-    if role=='core':
-        print('Sudo Core — perfil oficial Robot 03')
-        if input('Enter para ouvir a referência ou N para gerar nova fala > ').lower()!='n':return core
+    if role=='cyber':
+        print('Sudo Cyber — perfil oficial Robot 03')
+        if input('Enter para ouvir a referência ou N para gerar nova fala > ').lower()!='n':return cyber
     text=input('Texto a enviar ao Edge-TTS > ').strip()
     if not text:raise ValueError('Texto vazio')
     return Path(sp.check_output(['bash','scripts/voz.sh',role,text],text=True).strip().splitlines()[-1])
@@ -33,20 +33,20 @@ def audio(role):
     if mode=='n':return voice(role)
     if mode=='l':return choose(sorted((Path('audio')/role).rglob('*.wav'),reverse=True))
     if mode:raise ValueError('Opção inválida')
-    return core if role=='core' else Path('audio/referencias/Cyber_Hybrid_V2.wav')
+    return cyber if role=='cyber' else Path('audio/referencias/Core_Hybrid_V2.wav')
 def diagnose():
-    print('VoidBR Studio 1.6  •  Diagnóstico')
+    print('VoidBR Studio 1.7  •  Diagnóstico')
     for t in ['ffmpeg','ffprobe','ffplay','g++','bash','flatpak']:
         print(t,shutil.which(t) or 'ausente')
-    for f in [core,'audio/referencias/Cyber_Hybrid_V2.wav','scripts/voz.sh','cenarios/servidores/Servidores_Fundo.png','scripts/cyber_v6/reunioes.png','avatar/personagens/Sudo_Core.png','cenarios/servidores/Servidores_Cyber.png','.venv/bin/edge-tts']:
+    for f in [cyber,'audio/referencias/Core_Hybrid_V2.wav','scripts/voz.sh','cenarios/servidores/Servidores_Fundo.png','scripts/core_v6/reunioes.png','avatar/personagens/Sudo_Cyber.png','cenarios/servidores/Servidores_Core.png','.venv/bin/edge-tts']:
         print('OK' if Path(f).is_file() else 'FALTA',f)
-    for f in ['scripts/core_v3/animar.py','scripts/cyber_v6/animar.py']:
+    for f in ['scripts/cyber_v3/animar.py','scripts/core_v6/animar.py']:
         print('Organizado' if Path(f).is_file() and '# VoidBR exportações organizadas 1' in Path(f).read_text() else 'Verificar',f)
     print('Dispositivo Intel acessível',os.access('/dev/dri/renderD128',os.R_OK|os.W_OK))
     run(py,'-c','import numpy,sys; print(sys.version, "NumPy",numpy.__version__)')
     if shutil.which('uv'):run('uv','pip','check','--python',py)
 def episode():
-    print('Escolha três vídeos com áudio. Use a gravação com Core já sobreposto para o trecho central.')
+    print('Escolha três vídeos com áudio. Use a gravação com Cyber já sobreposto para o trecho central.')
     clips=[path(label+' > ') for label in ['Abertura','Demonstração','Encerramento']]
     folder=exp/'episodios'
     folder.mkdir(exist_ok=True,parents=True)
@@ -75,11 +75,11 @@ def clean():
         print(b)
 def action(n):
     if n in (1,2):
-        f=voice('cyber' if n==1 else 'core')
+        f=voice('core' if n==1 else 'cyber')
         print(f)
         play(f)
-    elif n in (3,4):run(py,'scripts/cyber_v6/animar.py','servidores' if n==3 else 'reunioes','--audio',audio('cyber'))
-    elif n==5:run(py,'scripts/core_v3/animar.py','--audio',audio('core'))
+    elif n in (3,4):run(py,'scripts/core_v6/animar.py','servidores' if n==3 else 'reunioes','--audio',audio('core'))
+    elif n==5:run(py,'scripts/cyber_v3/animar.py','--audio',audio('cyber'))
     elif n==7:episode()
     elif n==8:play(choose(sorted([f for f in Path('exportados').rglob('*') if f.is_file() and f.suffix.lower() in ('.mov','.mp4','.mkv')],key=lambda f:-f.stat().st_mtime)))
     elif n==9:clean()
@@ -89,12 +89,12 @@ def action(n):
 if '--diagnostico' in sys.argv:diagnose();sys.exit()
 while True:
     print("""
-  VoidBR Studio 1.6
-  01  Voz Cyber            02  Voz Core (Robot 03)
-  03  Cyber servidores     04  Cyber reuniões
-  05  Core transparente    07  Montar episódio
+  VoidBR Studio 1.7
+  01  Voz Core             02  Voz Cyber (Robot 03)
+  03  Core servidores      04  Core reuniões
+  05  Cyber transparente   07  Montar episódio
   08  Ver exportações      09  Limpar temporários
-  10  Diagnóstico          13  Diálogo Cyber e Core
+  10  Diagnóstico          13  Diálogo Core e Cyber
   14  Lupa no terminal
   00  Sair""")
     try:

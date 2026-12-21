@@ -1,17 +1,17 @@
 # VoidBR • pkgmake • Cena 10 — Importando de outras distros
 # Use na opção 13 do Studio. Gere as vozes antes: bash projetos/pkgmake/gerar_vozes.sh
 
-# Core: Cyber, vou ter que escrever toda receita do zero?
-core|audio|projetos/pkgmake/vozes/D1001_core.wav
-# Cyber: Não precisa, Core! Essa é a parte mais legal. O pkgmake importa receitas prontas de outras distros e já converte para PKGFILE.
-cyber|audio|projetos/pkgmake/vozes/D1002_cyber.wav
-# Core: Mas os nomes dos pacotes mudam de uma distro para outra.
-core|audio|projetos/pkgmake/vozes/D1003_core.wav
-# Cyber: E ele traduz os nomes das dependências para os nomes do Void. Por exemplo, o gtk3 do Arch vira gtk mais 3, e o libx11 ganha um xis maiúsculo e vira libX11.
-cyber|audio|projetos/pkgmake/vozes/D1004_cyber.wav
-# Core: E já dá para compilar direto?
-core|audio|projetos/pkgmake/vozes/D1005_core.wav
-# Cyber: Aí vem a regra de ouro: todo PKGFILE importado precisa ser revisado antes do build. O próprio pkgmake avisa isso no final de cada importação.
-cyber|audio|projetos/pkgmake/vozes/D1006_cyber.wav
-# Core: Anotado: importou, revisou, compilou!
-core|audio|projetos/pkgmake/vozes/D1007_core.wav
+# Cyber: Core, vou ter que escrever toda receita do zero?
+cyber|audio|projetos/pkgmake/vozes/D1001_cyber.wav
+# Core: Não precisa, Cyber! Essa é a parte mais legal. O pkgmake importa receitas prontas de outras distros e já converte para PKGFILE.
+core|audio|projetos/pkgmake/vozes/D1002_core.wav
+# Cyber: Mas os nomes dos pacotes mudam de uma distro para outra.
+cyber|audio|projetos/pkgmake/vozes/D1003_cyber.wav
+# Core: E ele traduz os nomes das dependências para os nomes do Void. Por exemplo, o gtk3 do Arch vira gtk mais 3, e o libx11 ganha um xis maiúsculo e vira libX11.
+core|audio|projetos/pkgmake/vozes/D1004_core.wav
+# Cyber: E já dá para compilar direto?
+cyber|audio|projetos/pkgmake/vozes/D1005_cyber.wav
+# Core: Aí vem a regra de ouro: todo PKGFILE importado precisa ser revisado antes do build. O próprio pkgmake avisa isso no final de cada importação.
+core|audio|projetos/pkgmake/vozes/D1006_core.wav
+# Cyber: Anotado: importou, revisou, compilou!
+cyber|audio|projetos/pkgmake/vozes/D1007_cyber.wav

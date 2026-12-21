@@ -12,7 +12,7 @@ teclas PageDown
 pausa 5
 teclas Ctrl+X
 aguardar
-core C1401
+cyber C1401
 tempo 1800
 $ pkgmake -s -i
 > nyancat

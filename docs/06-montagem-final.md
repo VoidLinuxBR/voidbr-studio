@@ -93,10 +93,10 @@ TRECHOS = [
 | número | ordem e nome do trecho na pasta `montagem/` |
 | título | **título do capítulo** no YouTube |
 | tipo | `dupla` (diálogo da opção 13), `cena` (terminal) ou `slide` (gerado aqui) |
-| fonte | `dupla`: nome do `.txt` de `roteiros/dupla/` e do `.mp4` de `exportados/episodios/`. `cena`: nome da cena em `capturas/<vídeo>/`. `slide`: lista das narrações do Cyber |
+| fonte | `dupla`: nome do `.txt` de `roteiros/dupla/` e do `.mp4` de `exportados/episodios/`. `cena`: nome da cena em `capturas/<vídeo>/`. `slide`: lista das narrações do Core |
 | slide | `None` ou (nome do slide, fala em que entra, fala em que sai; `None` = até o fim) |
 
-Nos trechos do tipo `slide`, as narrações tocam em sequência, com 0,6 s entre elas. O Cyber aparece no canto durante a primeira.
+Nos trechos do tipo `slide`, as narrações tocam em sequência, com 0,6 s entre elas. O Core aparece no canto durante a primeira.
 
 ## 5. Os slides (`SLIDES`)
 

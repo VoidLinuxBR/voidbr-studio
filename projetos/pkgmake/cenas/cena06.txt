@@ -5,7 +5,7 @@ fim
 narra N0601
 $ pkgmake new hello
 $ cd local-hello
-core C0601
+cyber C0601
 narra N0602
 colar
 cat > PKGFILE <<'EOF'

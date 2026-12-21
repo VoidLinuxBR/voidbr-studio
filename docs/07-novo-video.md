@@ -9,13 +9,13 @@ Crie `roteiros/roteiro-vinstall.md` no mesmo formato do `roteiro-pkgmake.md`:
 ~~~markdown
 ## CENA 0 — Abertura · `ESTÚDIO` · ~1 min
 
-**Cyber** `D0001` — Fala, pessoal! Hoje no VoidBR …
+**Core** `D0001` — Fala, pessoal! Hoje no VoidBR …
 
-**Core** `D0002` — …
+**Cyber** `D0002` — …
 
-## CENA 2 — Instalando · `TERMINAL + CORE` · ~2 min
+## CENA 2 — Instalando · `TERMINAL + CYBER` · ~2 min
 
-**Cyber** `N0201` — …
+**Core** `N0201` — …
 
 💻 **TELA**
 ```sh
@@ -23,14 +23,14 @@ vinstall -S pacote
 ```
 ~~~
 
-- Cada cena tem um tipo: `ESTÚDIO`, `TERMINAL`, `TERMINAL + CORE` ou `SLIDE`.
-- Cada fala tem o formato `**Cyber|Core** \`CÓDIGO\` — texto`. O `conferir_vozes.py` lê esse formato.
+- Cada cena tem um tipo: `ESTÚDIO`, `TERMINAL`, `TERMINAL + CYBER` ou `SLIDE`.
+- Cada fala tem o formato `**Core|Cyber** \`CÓDIGO\` — texto`. O `conferir_vozes.py` lê esse formato.
 - Os blocos **TELA** dizem o que aparece no terminal.
 
 Dicas de escrita que funcionaram no pkgmake:
 
-- falas do Core **curtas** (uma frase), de pergunta ou reação;
-- uma fala do Core no fim de cada diálogo, para ele não sumir de repente;
+- falas do Cyber **curtas** (uma frase), de pergunta ou reação;
+- uma fala do Cyber no fim de cada diálogo, para ele não sumir de repente;
 - comandos de instalação sempre com o **vinstall**, sem `sudo` na frente (ele chama o sudo sozinho).
 
 ## 2. Pasta do projeto
@@ -79,7 +79,7 @@ mv "$(ls -t exportados/episodios/Dupla_*.mp4 | head -1)" exportados/episodios/vi
    ```
 
 4. Assista a cada `capturas/vinstall/cenaNN.mp4` e procure:
-   - silêncios longos (preencha com uma fala do Core depois de um `depois`);
+   - silêncios longos (preencha com uma fala do Cyber depois de um `depois`);
    - saídas cortadas demais (aumente o `encurtar`);
    - linhas quebradas (use opções mais compactas dos programas).
 

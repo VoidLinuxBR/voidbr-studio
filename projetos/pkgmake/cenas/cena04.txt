@@ -10,7 +10,7 @@ narra N0401
 tempo 1800
 encurtar 10
 $ vinstall -S voidbr-pkgmake
-core C0401
+cyber C0401
 narra N0404
 depois
 mostrar
@@ -24,7 +24,7 @@ cd voidbr-pkgmake
 sudo make install
 fim
 narra N0406
-core C0402
+cyber C0402
 narra N0407
 depois
 $ pkgmake --help

@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess as sp, sys, tempfile, time
 import numpy as np
 root=Path(__file__).resolve().parents[2]
-img=root/'cenarios/servidores/Servidores_Cyber.png'
+img=root/'cenarios/servidores/Servidores_Core.png'
 import argparse
 cli=argparse.ArgumentParser()
 cli.add_argument('sala',choices=['servidores','reunioes'])
@@ -10,9 +10,9 @@ g=cli.add_mutually_exclusive_group()
 g.add_argument('--audio',type=Path)
 g.add_argument('--texto')
 args=cli.parse_args()
-wav=args.audio or root/'audio/referencias/Cyber_Hybrid_V2.wav'
+wav=args.audio or root/'audio/referencias/Core_Hybrid_V2.wav'
 if args.texto:
-    wav=Path(sp.check_output(['bash',str(root/'scripts/voz.sh'),'cyber',args.texto],text=True).strip().splitlines()[-1])
+    wav=Path(sp.check_output(['bash',str(root/'scripts/voz.sh'),'core',args.texto],text=True).strip().splitlines()[-1])
 if not wav.is_file(): cli.error(f'Áudio ausente: {wav}')
 
 from datetime import datetime as _dt
@@ -24,14 +24,14 @@ def _nova(pasta,nome,ext):
         destino=pasta/(nome+'_'+stamp+('' if not i else '_'+str(i))+ext)
         if not destino.exists():return destino
     raise RuntimeError('Sem nome disponível')
-folder=root/'exportados/cyber'
+folder=root/'exportados/core'
 folder.mkdir(parents=True,exist_ok=True)
-out=Path(_os.environ['VOIDBR_INTER'])/'Cyber.mp4' if 'VOIDBR_INTER' in _os.environ else _nova(folder,'Cyber_'+args.sala.capitalize()+'_V6','.mp4')
+out=Path(_os.environ['VOIDBR_INTER'])/'Core.mp4' if 'VOIDBR_INTER' in _os.environ else _nova(folder,'Core_'+args.sala.capitalize()+'_V6','.mp4')
 ff=['ffmpeg','-nostdin','-v','error']
 def raw(*args):
     return sp.check_output(ff+list(args)+['pipe:1'])
 size=sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries','stream=width,height','-of','csv=p=0',str(img)]).strip()
-if size!=b'1672,941': sys.exit('Use a imagem original Servidores_Cyber.png de 1672 × 941.')
+if size!=b'1672,941': sys.exit('Use a imagem original Servidores_Core.png de 1672 × 941.')
 base=np.frombuffer(raw('-i',str(img),'-frames:v','1','-pix_fmt','rgb24','-f','rawvideo'),np.uint8).reshape(941,1672,3).copy()
 audio=np.frombuffer(raw('-i',str(wav),'-map','0:a:0','-ac','1','-ar','48000','-f','f32le'),'<f4')
 if not audio.size: cli.error('Áudio vazio')
@@ -49,8 +49,8 @@ here=Path(__file__).resolve().parent
 plate=here/'reunioes.png' if args.sala=='reunioes' else root/'cenarios/servidores/Servidores_Fundo.png'
 bg=np.frombuffer(raw('-i',str(plate),'-vf','scale=1672:941','-frames:v','1','-pix_fmt','rgb24','-f','rawvideo'),np.uint8).reshape(base.shape)
 with tempfile.TemporaryDirectory() as tmp:
-    lib=Path(tmp)/'cyber.so'
-    sp.run(['g++','-O3','-std=c++17','-shared','-fPIC',str(here/'cyber.cpp'),'-o',str(lib)],check=True)
+    lib=Path(tmp)/'core.so'
+    sp.run(['g++','-O3','-std=c++17','-shared','-fPIC',str(here/'core.cpp'),'-o',str(lib)],check=True)
     draw=ct.CDLL(str(lib)).draw
     draw.argtypes=[ct.c_void_p]*2+[ct.c_float]*9
     draw.restype=None

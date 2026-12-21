@@ -37,13 +37,13 @@ package() {
 EOF
 fim
 narra N0804
-core C0801
+cyber C0801
 $ pkgmake -i
 $ ola
 narra N0805
 > sudo nano /etc/ola.conf
 pausa 1
-teclas End Left Backspace*7 "Cyber" Ctrl+O Enter Ctrl+X
+teclas End Left Backspace*7 "Core" Ctrl+O Enter Ctrl+X
 aguardar
 $ ola
 pausa 1

@@ -36,7 +36,7 @@ GLOSSARIO = ('pkgmake pkgmake-docker PKGFILE PKGBUILD makepkg xbps xbps-src xbps
 
 def falas_do_roteiro():
     md = ROTEIRO.read_text(encoding='utf-8')
-    pat = re.compile(r'^\*\*(Cyber|Core)\*\* `([DNC]\d{4})`(?: \([^)]*\))? — (.+)$', re.M)
+    pat = re.compile(r'^\*\*(Core|Cyber)\*\* `([DNC]\d{4})`(?: \([^)]*\))? — (.+)$', re.M)
     return [(i, r.lower(), t.replace('**', '').strip()) for r, i, t in pat.findall(md)]
 
 

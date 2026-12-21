@@ -32,7 +32,7 @@ package() {
 EOF
 fim
 narra N0703
-core C0701
+cyber C0701
 narra N0704
 tempo 3600
 $ pkgmake -s -i

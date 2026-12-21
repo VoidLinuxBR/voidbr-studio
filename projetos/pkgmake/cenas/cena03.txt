@@ -10,7 +10,7 @@ colar
 } | sudo tee /etc/xbps.d/00-repository-main.conf
 fim
 narra N0302
-core C0301
+cyber C0301
 narra N0303
 $ sudo xbps-install -Syu xbps
 narra N0304
